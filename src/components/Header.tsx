@@ -40,7 +40,7 @@ export function Header() {
       className={`sticky top-0 z-30 transition-colors duration-300 ${home && atTop ? "on-cyan bg-brand text-on-brand" : "bg-ground"}`}
     >
       <div className="wrap flex h-18 items-center justify-between gap-2 sm:gap-4">
-        <Link href="/" className="font-display text-lg font-semibold tracking-tight whitespace-nowrap">
+        <Link href="/" className="py-2.5 font-display text-lg font-semibold tracking-tight whitespace-nowrap">
           Khizer Javed
         </Link>
         <nav aria-label="Main" className="-mr-2.5 flex items-center sm:gap-2">

@@ -84,7 +84,7 @@
   line-height: 1.05;
 }
 
-/* The hero: the first name stands behind the portrait and the surname in front of it. --px and --py follow the pointer, from -1 to 1. */
+/* The hero. --px and --py follow the pointer, from -1 to 1. */
 .hero {
   --px: 0;
   --py: 0;
@@ -92,9 +92,41 @@
   overflow-anchor: none;
 }
 .hero-name {
-  font-size: clamp(3.5rem, 0.6rem + 11.4vw, 10.1rem);
+  font-size: clamp(3.5rem, 0.6rem + 11.4vw, 8rem);
   line-height: 0.88;
   letter-spacing: -0.045em;
+}
+@media (min-width: 64rem) {
+  /* The unit everything here is placed in. It follows the width, or the height on short screens. The numbers keep the
+     surname on the white of the shirt: below the chin, left of the tie, with the text left of the sleeve. */
+  .hero {
+    --u: clamp(10px, min(1vw, (100svh - 4.5rem) / 52), 14px);
+  }
+  .hero-stage {
+    min-height: calc(var(--u) * 57);
+    padding-bottom: 1rem;
+  }
+  .hero-headline {
+    position: absolute;
+    top: calc(var(--u) * 5);
+    font-size: calc(var(--u) * 2.15);
+  }
+  .hero-name {
+    margin-top: calc(var(--u) * 14);
+    font-size: calc(var(--u) * 12.4);
+  }
+  .hero-text {
+    max-width: calc(var(--u) * 42);
+    margin-top: calc(var(--u) * 1.6);
+    font-size: max(0.9375rem, calc(var(--u) * 1.25));
+  }
+  .hero-portrait {
+    position: absolute;
+    left: calc(2.5rem + var(--u) * 39.2);
+    top: 0;
+    width: calc(var(--u) * 52);
+    margin: 0;
+  }
 }
 /* Clips the rising line but leaves room for the tails of J and q. */
 .hero-line {

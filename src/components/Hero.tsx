@@ -7,25 +7,30 @@ import { CvButton, heroButton, heroQuietButton } from "./ui";
 /** How far a layer travels with the pointer. Near layers move against far ones. */
 const depth = (px: number) => ({ "--depth": `${px}px` }) as CSSProperties;
 
+/**
+ * On wide screens the surname passes in front of the white shirt, below the face. The name and the portrait are sized in
+ * the same unit (--u in globals.css), so they meet at the same place on every screen.
+ */
 export function Hero() {
   const [first, ...rest] = profile.name.split(" ");
 
   return (
-    <HeroDepth className="hero on-cyan relative isolate overflow-clip bg-brand text-on-brand lg:h-[min(calc(100svh-4.5rem),64rem)] lg:min-h-[42rem]">
-      <div className="wrap relative flex h-full flex-col pt-6 lg:justify-center lg:pt-0 lg:pb-10">
-        {/* The first name is painted behind the portrait and the surname in front of it. */}
-        <h1 className="hero-name">
-          <span className="hero-line hero-move relative z-0" style={depth(-10)}>
+    <HeroDepth className="hero on-cyan relative isolate overflow-clip bg-brand text-on-brand">
+      <div className="hero-stage wrap relative flex flex-col pt-6 lg:pt-0">
+        <h1 className="hero-name relative z-20">
+          <span className="hero-line hero-move" style={depth(-10)}>
             <span>{first}</span>
           </span>{" "}
-          <span className="hero-line hero-move relative z-20" style={depth(6)}>
+          <span className="hero-line hero-move" style={depth(6)}>
             <span>{rest.join(" ")}</span>
           </span>
         </h1>
-        <div className="relative z-20 mt-5 lg:mt-8 lg:max-w-[34rem]">
-          <p className="max-w-[26ch] font-display text-2xl leading-tight font-semibold sm:text-3xl">{profile.headline}</p>
-          <p className="mt-4 max-w-[52ch] leading-relaxed sm:text-lg">{profile.intro}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
+        <p className="hero-headline z-20 mt-5 max-w-[26ch] font-display text-2xl leading-tight font-semibold sm:text-3xl lg:mt-0">
+          {profile.headline}
+        </p>
+        <div className="hero-text relative z-20 mt-4 sm:text-lg">
+          <p className="max-w-[52ch] leading-relaxed">{profile.intro}</p>
+          <div className="mt-6 flex flex-wrap gap-3 text-base lg:mt-5 lg:gap-2.5">
             <a href="#projects" className={heroButton}>
               View projects
             </a>
@@ -34,15 +39,15 @@ export function Hero() {
               Contact
             </a>
           </div>
-          <p className="mt-6 max-sm:hidden">
+          <p className="mt-6 text-base lg:mt-4 lg:text-[0.875em]">
             {profile.location}. Currently {profile.currently}.
           </p>
         </div>
-        <div className="hero-move relative z-10 mx-auto -mb-6 mt-4 w-[min(100%,26rem)] lg:absolute lg:-right-[4%] lg:-bottom-6 lg:m-0 lg:w-[min(55%,calc((min(100svh-4.5rem,64rem)-1rem)*0.9))]" style={depth(-4)}>
+        <div className="hero-portrait hero-move relative z-10 mx-auto mt-4 -mb-6 w-[min(100%,26rem)]" style={depth(-4)}>
           <picture>
             <source
               type="image/avif"
-              sizes="(min-width: 1248px) 660px, (min-width: 1024px) 53vw, (min-width: 456px) 416px, 92vw"
+              sizes="(min-width: 1024px) min(728px, 52vw), (min-width: 456px) 416px, 92vw"
               srcSet={[700, 900, 1300].map((w) => `${asset(`img/portrait-${w}.avif`)} ${w}w`).join(", ")}
             />
             <img
