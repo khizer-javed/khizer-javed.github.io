@@ -261,8 +261,6 @@
   justify-items: end;
 }
 .till-cable {
-  --from: calc(var(--lane) * 1.4rem) -3rem;
-  --to: calc(var(--lane) * 1.4rem) 3rem;
   position: absolute;
   inset-block: 0;
   left: 25%;
@@ -274,6 +272,8 @@
   background: linear-gradient(var(--muted) 14%, transparent 14% 86%, var(--muted) 86%);
 }
 .till-cable span {
+  --from: calc(var(--lane) * 1.1rem) -3rem;
+  --to: calc(var(--lane) * 1.1rem) 3rem;
   position: absolute;
   top: 50%;
   left: 50%;
@@ -353,12 +353,14 @@
     height: 8.75rem;
   }
   .till-cable {
-    --from: -4.25rem calc(var(--lane) * 1.75rem);
-    --to: 4.25rem calc(var(--lane) * 1.75rem);
     inset: 42% 0 auto;
     width: auto;
     height: 6px;
     margin: -3px 0 0;
+  }
+  .till-cable span {
+    --from: -4.25rem calc(var(--lane) * 1.75rem);
+    --to: 4.25rem calc(var(--lane) * 1.75rem);
   }
   .till-cable[data-cut] {
     background: linear-gradient(90deg, var(--muted) 8%, transparent 8% 92%, var(--muted) 92%);
