@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --ground: #f6f8f7;
+  --tint: #e6ecea;
+  --ink: #14191a;
+  --muted: #4a5553;
+  --accent: #0b6b4f;
+  --on-accent: #ffffff;
+  --shot: 0 1px 2px rgb(20 25 26 / 0.08), 0 18px 40px -16px rgb(20 25 26 / 0.28);
+  --shot-lift: 0 2px 4px rgb(20 25 26 / 0.08), 0 30px 56px -18px rgb(20 25 26 / 0.36);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #0f1413;
+  --tint: #212b29;
+  --ink: #e9eeec;
+  --muted: #a5b2ae;
+  --accent: #56c99b;
+  --on-accent: #0b1512;
+  --shot: 0 0 0 1px rgb(233 238 236 / 0.08), 0 18px 40px -16px rgb(0 0 0 / 0.7);
+  --shot-lift: 0 0 0 1px rgb(233 238 236 / 0.14), 0 30px 56px -18px rgb(0 0 0 / 0.8);
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-tint: var(--tint);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-field: #0b5a43;
+  --shadow-shot: var(--shot);
+  --shadow-lift: var(--shot-lift);
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-geist), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    @apply bg-ground font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold tracking-tight text-balance;
+  }
+  p {
+    @apply text-pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 78rem;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@utility section-title {
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+  line-height: 1.05;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  /* Screenshots fade in as they enter. CSS only, so nothing stays hidden if it is unsupported. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0.15;
+    transform: translateY(28px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
