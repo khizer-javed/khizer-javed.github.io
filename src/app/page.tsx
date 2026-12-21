@@ -1,9 +1,11 @@
+import { CopyEmail } from "@/components/CopyEmail";
 import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import { ProjectCard } from "@/components/ProjectCard";
-import { Tags } from "@/components/ui";
+import { Skills } from "@/components/Skills";
 import { experience, moreWork, profile, skills } from "@/data/profile";
 import { projects } from "@/data/projects";
+import { skillGroups, work } from "@/data/used";
 import { asset, hasHeadshot } from "@/lib/assets";
 import { pageMeta, siteTitle, url } from "@/lib/seo";
 
@@ -36,11 +38,12 @@ export default function Home() {
       <section id="projects" className="wrap pt-20 pb-24 lg:pt-28 lg:pb-36">
         <h2 className="section-title">Selected projects</h2>
         <p className="mt-4 max-w-[60ch] text-lg leading-relaxed">
-          The first two have a small working version here. Play the market back, or cut a till off from the internet.
+          Four of these have a small working version on this page. Play a market back, cut a till off from the internet, write
+          a post, or finish a ticket.
         </p>
         <div className="mt-12 flex flex-col gap-20 lg:gap-28">
-          {projects.map((p, i) => (
-            <ProjectCard key={p.slug} project={p} index={i} />
+          {projects.map((p) => (
+            <ProjectCard key={p.slug} project={p} />
           ))}
         </div>
       </section>
@@ -65,20 +68,22 @@ export default function Home() {
         <h2 className="section-title">Experience</h2>
         <ol className="mt-12 flex flex-col gap-12">
           {experience.map((job) => (
-            <li key={job.company} className="grid gap-x-12 gap-y-4 md:grid-cols-12">
+            <li key={job.company} className="job grid gap-x-12 gap-y-4 md:grid-cols-12">
               <p className="text-muted md:col-span-3 md:pt-1">
                 {job.period}
                 {job.location && <span className="block">{job.location}</span>}
               </p>
               <div className="flex gap-5 md:col-span-9">
-                <img
-                  loading="lazy"
-                  src={asset(`img/logo-${job.logo}.webp`)}
-                  alt=""
-                  width={64}
-                  height={64}
-                  className="size-14 shrink-0 rounded-xl sm:size-16"
-                />
+                <div className="job-line shrink-0">
+                  <img
+                    loading="lazy"
+                    src={asset(`img/logo-${job.logo}.webp`)}
+                    alt=""
+                    width={64}
+                    height={64}
+                    className="size-14 rounded-xl sm:size-16"
+                  />
+                </div>
                 <div>
                   <h3 className="text-2xl leading-tight">{job.role}</h3>
                   <p className="mt-1 font-medium">{job.company}</p>
@@ -92,14 +97,7 @@ export default function Home() {
 
       <section id="skills" className="wrap pb-24 lg:pb-32">
         <h2 className="section-title">Skills</h2>
-        <div className="mt-10 grid gap-x-12 gap-y-9 md:grid-cols-2">
-          {skills.map((s) => (
-            <div key={s.group}>
-              <h3 className="mb-3 text-xl">{s.group}</h3>
-              <Tags items={s.items} label={s.group} />
-            </div>
-          ))}
-        </div>
+        <Skills groups={skillGroups} work={work.map((w) => w.name)} />
       </section>
 
       <section id="about" className="wrap grid gap-x-12 gap-y-10 pb-24 lg:grid-cols-12 lg:pb-32">
@@ -130,11 +128,9 @@ export default function Home() {
           <h2 className="section-title">Contact</h2>
           <p className="mt-6 max-w-[44ch] text-2xl leading-snug sm:text-3xl">{profile.contact}</p>
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5 text-lg">
-            <a
-              href={`mailto:${profile.email}`}
-              className="inline-flex min-h-13 items-center rounded-full bg-white px-6 font-medium transition-colors hover:bg-white/80 focus-visible:outline-on-brand"
-            >
-              {profile.email}
+            <CopyEmail email={profile.email} />
+            <a href={`mailto:${profile.email}`} className={fieldLink}>
+              Write an email
             </a>
             <a href={profile.linkedin} className={fieldLink}>
               LinkedIn

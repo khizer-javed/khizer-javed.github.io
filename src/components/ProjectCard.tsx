@@ -1,5 +1,7 @@
 import { ViewTransition } from "react";
 import type { Project } from "@/data/projects";
+import { BoardDemo } from "./demos/BoardDemo";
+import { ComposeDemo } from "./demos/ComposeDemo";
 import { DemoFrame } from "./demos/DemoFrame";
 import { ReplayDemo } from "./demos/ReplayDemo";
 import { TillDemo } from "./demos/TillDemo";
@@ -7,7 +9,9 @@ import { ProjectLink } from "./ProjectLink";
 import { Shot } from "./Shot";
 import { Tags, textLink } from "./ui";
 
-const demos = { till: TillDemo, replay: ReplayDemo };
+const demos = { till: TillDemo, replay: ReplayDemo, compose: ComposeDemo, board: BoardDemo };
+
+const sizes = "(min-width: 1248px) 662px, (min-width: 1024px) 54vw, 92vw";
 
 /** The whole block this sits in is one link to the case study, by the after: layer. */
 function Title({ project: p }: { project: Project }) {
@@ -47,7 +51,7 @@ function Links({ project: p }: { project: Project }) {
   );
 }
 
-export function ProjectCard({ project: p, index }: { project: Project; index: number }) {
+export function ProjectCard({ project: p }: { project: Project }) {
   if (p.demo) {
     const Demo = demos[p.demo];
     return (
@@ -74,14 +78,12 @@ export function ProjectCard({ project: p, index }: { project: Project; index: nu
 
   return (
     <article className="group relative grid items-center gap-x-12 gap-y-6 lg:grid-cols-12">
-      <div className={`lg:col-span-7 ${index > 0 ? "reveal" : ""} ${index % 2 ? "lg:order-2" : ""}`}>
-        <Shot
-          image={p.cover.image}
-          alt={p.cover.alt}
-          eager={index === 0}
-          sizes="(min-width: 1248px) 662px, (min-width: 1024px) 54vw, 92vw"
-          className="aspect-video w-full rounded-2xl object-cover shadow-shot transition-[translate,box-shadow] duration-300 group-hover:-translate-y-1.5 group-hover:shadow-lift"
-        />
+      <div className="reveal lg:col-span-7">
+        <div className="relative overflow-clip rounded-2xl shadow-shot transition-[translate,box-shadow] duration-300 group-hover:-translate-y-1.5 group-hover:shadow-lift">
+          <Shot image={p.cover.image} alt={p.cover.alt} sizes={sizes} className="aspect-video w-full object-cover" />
+          {/* Pointing at the card wipes across to a real page of the site. */}
+          <Shot image={p.gallery.at(-1)!.image} alt="" sizes={sizes} className="peek absolute inset-0 size-full object-cover object-top" />
+        </div>
       </div>
       <div className="flex flex-col items-start gap-4 lg:col-span-5">
         <Title project={p} />

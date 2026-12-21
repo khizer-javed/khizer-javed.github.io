@@ -1,6 +1,7 @@
 import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CountUp } from "@/components/CountUp";
 import { Gallery } from "@/components/Gallery";
 import { JsonLd } from "@/components/JsonLd";
 import { Shot, shotProps } from "@/components/Shot";
@@ -139,7 +140,7 @@ export default async function ProjectPage({ params }: Props) {
                 <div key={r.label} className="flex flex-col-reverse justify-end gap-2">
                   <dt className="max-w-[32ch] leading-relaxed">{r.label}</dt>
                   <dd className="font-display text-4xl font-semibold tracking-tight text-accent sm:text-5xl">
-                    {r.value}
+                    <CountUp value={r.value} />
                   </dd>
                 </div>
               ))}

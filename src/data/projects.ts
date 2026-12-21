@@ -22,7 +22,7 @@ export type Project = {
   stack: string[];
   cover: { image: ImageName; alt: string };
   /** A small working version on the home page, in place of the cover. */
-  demo?: "till" | "replay";
+  demo?: "till" | "replay" | "compose" | "board";
   problem: string;
   built: { title: string; text: string }[];
   /** Leave out when there is no measured result. Never invent one. */
@@ -167,6 +167,7 @@ export const projects: Project[] = [
       image: "abev-cover",
       alt: "abev cover: Social media management for agencies and teams, above the post board and the page analytics screen",
     },
+    demo: "compose",
     problem:
       "Agencies and teams run many pages on many networks, each with its own tools. abev.ai lets them plan, write, publish and measure posts in one place.",
     built: [
@@ -219,6 +220,7 @@ export const projects: Project[] = [
       image: "crm-cover",
       alt: "Kataria CRM cover: Every project, one clear picture, above the ticket board and the department dashboard",
     },
+    demo: "board",
     problem:
       "Work in a company this size is spread across departments and projects. Kataria CRM gives everyone one place to see what is open, who has it and what was finished.",
     built: [
