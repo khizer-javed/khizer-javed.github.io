@@ -35,6 +35,7 @@ export function ReplayDemo() {
   const [hover, setHover] = useState<number | null>(null);
   const [, fontsReady] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const tradeKey = useRef<HTMLButtonElement>(null);
   const drag = useRef<{ x: number; at: number } | null>(null);
   const example = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -146,19 +147,26 @@ export function ReplayDemo() {
             ))}
           </div>
           <div className="grid w-full grid-cols-2 gap-2 sm:w-72">
-            {open ? (
-              <button type="button" onClick={() => act({ type: "close" })} className="demo-key col-span-2 bg-white text-on-brand">
-                Close trade ({dollars(profit(s))})
+            {/* One button for both jobs, so the keyboard keeps its place. */}
+            <button
+              ref={tradeKey}
+              type="button"
+              onClick={() => act(open ? { type: "close" } : { type: "open", side: "buy" })}
+              className={`demo-key ${open ? "col-span-2 bg-white text-on-brand" : "bg-white/15 text-white hover:bg-white/25"}`}
+            >
+              {open ? `Close trade (${dollars(profit(s))})` : "Practice buy"}
+            </button>
+            {!open && (
+              <button
+                type="button"
+                onClick={() => {
+                  tradeKey.current?.focus({ preventScroll: true });
+                  act({ type: "open", side: "sell" });
+                }}
+                className="demo-key bg-white/15 text-white hover:bg-white/25"
+              >
+                Practice sell
               </button>
-            ) : (
-              <>
-                <button type="button" onClick={() => act({ type: "open", side: "buy" })} className="demo-key bg-white/15 text-white hover:bg-white/25">
-                  Practice buy
-                </button>
-                <button type="button" onClick={() => act({ type: "open", side: "sell" })} className="demo-key bg-white/15 text-white hover:bg-white/25">
-                  Practice sell
-                </button>
-              </>
             )}
           </div>
         </div>

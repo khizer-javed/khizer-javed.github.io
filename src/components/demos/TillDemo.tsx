@@ -138,10 +138,11 @@ export function TillDemo() {
               <span className="text-3xl leading-none tabular-nums">{money(total)}</span>
             </p>
             <div className="mt-3 grid grid-cols-[1fr_auto] gap-2">
-              <button type="button" disabled={!s.on || !items} onClick={() => act({ type: "pay" })} className="demo-key bg-[#0a4fa3] text-white">
+              {/* Not `disabled`: they empty the basket themselves, and a disabled button drops the keyboard's place. */}
+              <button type="button" aria-disabled={!s.on || !items} onClick={() => act({ type: "pay" })} className="demo-key bg-[#0a4fa3] text-white">
                 Pay
               </button>
-              <button type="button" disabled={!s.on || !items} onClick={() => act({ type: "clear" })} className="demo-key bg-[#e2e8f0] px-4">
+              <button type="button" aria-disabled={!s.on || !items} onClick={() => act({ type: "clear" })} className="demo-key bg-[#e2e8f0] px-4">
                 Clear
               </button>
             </div>
