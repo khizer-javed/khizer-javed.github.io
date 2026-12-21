@@ -48,6 +48,11 @@ for (const page of pages) {
     else local(page, value);
   }
 
+  // Every demo says that its data is invented.
+  for (const [demo, slug] of html.matchAll(/<figure data-demo="([^"]*)"[\s\S]*?<\/figure>/g)) {
+    if (!demo.includes("Simplified demo with made-up data")) fail(page, `the ${slug} demo has no "made-up data" label`);
+  }
+
   // Internal systems have no outside links.
   if (/kataria-(pos|crm)/.test(page)) {
     const article = html.match(/<article[\s\S]*<\/article>/)?.[0] ?? "";

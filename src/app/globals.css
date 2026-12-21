@@ -139,7 +139,244 @@
   display: block;
 }
 
+/* Demos. Their buttons need scripts; without them the cover picture shows instead. */
+.demo {
+  overflow-anchor: none;
+}
+.demo-still {
+  display: none;
+}
+@media (scripting: none) {
+  .demo-live {
+    display: none;
+  }
+  .demo-still {
+    display: block;
+  }
+}
+
+/* The Kataria POS till: counter, cable, server. Side by side when there is room, else on top of each other. */
+.till {
+  display: grid;
+  border-radius: 1rem;
+  background: var(--tint);
+  padding: clamp(0.5rem, 1.6vw, 1.25rem);
+}
+.till-counter,
+.till-server {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-radius: 0.75rem;
+  padding: clamp(0.75rem, 1.4vw, 1.25rem);
+  color: #fff;
+}
+.till-counter {
+  background: #0a4fa3;
+}
+.till-server {
+  background: #0c1616;
+}
+.till-counter[data-off] .till-screen {
+  opacity: 0.25;
+}
+.till-screen {
+  display: grid;
+  gap: 0.5rem;
+  transition: opacity 0.25s;
+}
+.till-status {
+  border-radius: 99px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.till-product {
+  position: relative;
+  display: flex;
+  min-height: 3.75rem;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 0.5rem;
+  background: #fff;
+  padding: 0.5rem 0.625rem;
+  text-align: left;
+  font-size: 0.875rem;
+  color: #0f172a;
+  transition: scale 0.12s;
+}
+.till-product:active:enabled,
+.till-key:active:enabled {
+  scale: 0.97;
+}
+.till-count {
+  position: absolute;
+  right: 0.375rem;
+  bottom: 0.375rem;
+  min-width: 1.5rem;
+  border-radius: 99px;
+  background: #0a4fa3;
+  padding-inline: 0.375rem;
+  text-align: center;
+  font-weight: 600;
+  line-height: 1.5rem;
+  color: #fff;
+}
+.till-key {
+  min-height: 2.75rem;
+  border-radius: 0.5rem;
+  padding-inline: 1rem;
+  font-weight: 500;
+  transition: scale 0.12s, background-color 0.2s;
+}
+.till-key:disabled {
+  opacity: 0.5;
+}
+.till-lines {
+  height: 3rem;
+  overflow-y: auto;
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+}
+.till-queue {
+  display: flex;
+  min-height: 3rem;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  gap: 0.25rem 0.375rem;
+  font-size: 0.875rem;
+}
+.till-slip {
+  border-radius: 0.25rem;
+  background: #ffe3a3;
+  padding-inline: 0.375rem;
+  color: #4a3000;
+}
+.till-link {
+  position: relative;
+  display: grid;
+  height: 6rem;
+  align-items: center;
+  justify-items: end;
+}
+.till-cable {
+  --from: calc(var(--lane) * 1.4rem) -3rem;
+  --to: calc(var(--lane) * 1.4rem) 3rem;
+  position: absolute;
+  inset-block: 0;
+  left: 25%;
+  width: 6px;
+  margin-left: -3px;
+  background: var(--color-brand);
+}
+.till-cable[data-cut] {
+  background: linear-gradient(var(--muted) 14%, transparent 14% 86%, var(--muted) 86%);
+}
+.till-cable span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.5rem;
+  height: 1.5rem;
+  margin: -0.75rem -1.25rem;
+  border-radius: 0.25rem;
+  background: #ffe3a3;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  color: #4a3000;
+  opacity: 0;
+  animation: trip 0.65s linear var(--wait);
+}
+.till-cable span[data-leg="back"] {
+  border-radius: 99px;
+  background: #d5f5df;
+  color: #0b4a22;
+  animation-direction: reverse;
+}
+.till-stored {
+  display: grid;
+  height: 4.125rem;
+  align-content: start;
+  gap: 0.375rem;
+  overflow: clip;
+  font-size: 0.9375rem;
+}
+.till-stored li {
+  display: flex;
+  justify-content: space-between;
+  border-radius: 0.375rem;
+  background: rgb(255 255 255 / 0.1);
+  padding: 0.25rem 0.625rem;
+}
+/* On a phone the sentence stays in view under the header while the till and the server scroll by. */
+.till-story {
+  position: sticky;
+  z-index: 5;
+  top: 4.5rem;
+  display: flex;
+  min-height: 5.1em;
+  align-items: center;
+  background: var(--tint);
+  padding: 0.25rem 0.5rem 0.5rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+@media (min-width: 40rem) {
+  .till-screen {
+    grid-template-columns: 1.15fr 1fr;
+  }
+  .till-lines {
+    height: 6rem;
+  }
+  .till-product {
+    min-height: 4.25rem;
+  }
+  .till-story {
+    position: static;
+    min-height: 3em;
+  }
+}
+@media (min-width: 64rem) {
+  .till {
+    grid-template-columns: minmax(0, 1fr) 11rem 18rem;
+  }
+  .till-link {
+    height: auto;
+    align-items: end;
+    justify-items: center;
+    padding-bottom: 4rem;
+  }
+  .till-stored {
+    height: 8.75rem;
+  }
+  .till-cable {
+    --from: -4.25rem calc(var(--lane) * 1.75rem);
+    --to: 4.25rem calc(var(--lane) * 1.75rem);
+    inset: 42% 0 auto;
+    width: auto;
+    height: 6px;
+    margin: -3px 0 0;
+  }
+  .till-cable[data-cut] {
+    background: linear-gradient(90deg, var(--muted) 8%, transparent 8% 92%, var(--muted) 92%);
+  }
+  .till-story {
+    grid-column: 1 / -1;
+    padding-bottom: 1rem;
+    font-size: 1.25rem;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .till-count {
+    animation: pop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .till-stored li {
+    animation: land 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
   html {
     scroll-behavior: smooth;
   }
@@ -165,6 +402,30 @@
       animation-timeline: view();
       animation-range: entry 0% entry 40%;
     }
+  }
+}
+
+@keyframes trip {
+  from {
+    opacity: 1;
+    translate: var(--from);
+  }
+  to {
+    opacity: 1;
+    translate: var(--to);
+  }
+}
+
+@keyframes pop {
+  from {
+    scale: 1.5;
+  }
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    translate: 0 -0.75rem;
   }
 }
 
@@ -196,6 +457,9 @@
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+  .till-cable span {
+    animation: none;
   }
   ::view-transition-group(*),
   ::view-transition-old(*),

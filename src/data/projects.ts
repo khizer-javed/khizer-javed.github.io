@@ -21,6 +21,8 @@ export type Project = {
   sampleData?: boolean;
   stack: string[];
   cover: { image: ImageName; alt: string };
+  /** A small working version on the home page, in place of the cover. */
+  demo?: "till";
   problem: string;
   built: { title: string; text: string }[];
   /** Leave out when there is no measured result. Never invent one. */
@@ -109,6 +111,7 @@ export const projects: Project[] = [
       image: "pos-cover",
       alt: "Kataria POS cover: Point of sale for a supermarket chain, above the Windows counter app and the web admin panel",
     },
+    demo: "till",
     problem:
       "A supermarket counter cannot stop selling because the internet is down. Head office also needs every sale from every branch to arrive once, and only once. The new system had to do both, and bring years of data across from the old one.",
     built: [
