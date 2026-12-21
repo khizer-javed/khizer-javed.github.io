@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useReducer, useRef } from "react";
-import { compose, headline, networks, newCompose, week, type Compose } from "@/demos/compose";
+import { compose, headline, LIMIT, networks, newCompose, week, type Compose } from "@/demos/compose";
 import { fly } from "./fly";
 import { useExample } from "./useFirstView";
 
@@ -10,6 +10,7 @@ const extra = " Out of the oven at 8am.";
 /** What is happening, in one sentence. */
 function story(s: Compose, touched: boolean) {
   if (!s.text.trim()) return "Write something and watch all six versions fill in.";
+  if (s.text.length >= LIMIT) return `That is the most this small demo takes: ${LIMIT} characters.`;
   if (s.scheduled) return "All six are in the calendar. Change the text, and every one of them changes too.";
   return touched ? "Six versions from one text. Press Schedule when you like it." : "Write a post once. Each network gets its own shape.";
 }
@@ -53,7 +54,9 @@ export function ComposeDemo() {
   const title = headline(text);
 
   return (
-    <div ref={view} className="compose">
+    <div className="compose">
+      {/* The example waits for this part, so the calendar is on screen when the post goes into it. */}
+      <div ref={view} aria-hidden="true" className="compose-start" />
       <p aria-live={touched ? "polite" : "off"} className="demo-story">
         {story(s, touched)}
       </p>
@@ -65,6 +68,7 @@ export function ComposeDemo() {
           <textarea
             id="compose-text"
             rows={2}
+            maxLength={LIMIT}
             value={s.text}
             onFocus={() => act()}
             onChange={(e) => {

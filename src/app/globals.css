@@ -372,6 +372,14 @@
 }
 
 /* abev.ai: one post, six shapes, one calendar. On a phone the shapes scroll sideways. */
+.compose {
+  position: relative;
+}
+.compose-start {
+  position: absolute;
+  inset: 20rem 0 0;
+  pointer-events: none;
+}
 .compose-panel {
   display: grid;
   /* Lets the row of shapes scroll inside the panel, not widen it. */
@@ -400,6 +408,8 @@
   color: #0f172a;
 }
 .compose-cards {
+  /* Below the calendar on a phone, so that both are on screen when the post is scheduled. */
+  order: 1;
   display: grid;
   grid-template-columns: repeat(6, 10rem);
   align-items: start;
@@ -634,6 +644,13 @@
   }
 }
 
+/* A phone cannot point, so it does not download the picture either. */
+@media (hover: none) {
+  .peek {
+    display: none;
+  }
+}
+
 .copy-email {
   display: inline-flex;
   min-height: 3.25rem;
@@ -733,6 +750,7 @@
 }
 @media (min-width: 64rem) {
   .compose-cards {
+    order: 0;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     overflow: visible;
   }
