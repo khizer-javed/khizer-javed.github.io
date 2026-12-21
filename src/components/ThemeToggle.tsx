@@ -6,7 +6,7 @@ export function ThemeToggle() {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     root.dataset.theme = next;
     try {
-      localStorage.setItem("theme", next);
+      localStorage.setItem("mode", next);
     } catch {
       // Storage is blocked: the choice lasts for this page only.
     }

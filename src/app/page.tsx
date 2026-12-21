@@ -25,7 +25,7 @@ const person = {
 
 const portrait = "aspect-square w-24 shrink-0 rounded-2xl lg:w-full";
 const fieldLink =
-  "font-medium underline decoration-white/50 decoration-2 underline-offset-4 hover:decoration-white focus-visible:outline-white";
+  "font-medium underline decoration-on-brand/50 decoration-2 underline-offset-4 hover:decoration-on-brand focus-visible:outline-on-brand";
 
 export default function Home() {
   return (
@@ -62,15 +62,14 @@ export default function Home() {
           ) : (
             <div
               aria-hidden="true"
-              className={`${portrait} grid place-items-center bg-field font-display text-4xl font-semibold tracking-tight text-white lg:text-[8.5rem]`}
+              className={`${portrait} grid place-items-center bg-brand font-display text-4xl font-semibold tracking-tight text-on-brand lg:text-[8.5rem]`}
             >
               {profile.initials}
             </div>
           )}
           <div className="leading-relaxed">
-            <p className="font-display text-xl leading-snug font-semibold">{profile.availability}</p>
-            <p className="mt-1">{profile.location}</p>
-            <p className="text-muted">Currently: {profile.currently}</p>
+            <p className="font-display text-xl leading-snug font-semibold">{profile.location}</p>
+            <p className="mt-1 text-muted">Currently: {profile.currently}</p>
           </div>
         </div>
       </section>
@@ -164,14 +163,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="contact" className="bg-field py-20 text-white lg:py-28">
+      <section id="contact" className="bg-brand py-20 text-on-brand lg:py-28">
         <div className="wrap">
           <h2 className="section-title">Contact</h2>
-          <p className="mt-6 max-w-[44ch] text-2xl leading-snug sm:text-3xl">{profile.lookingFor}</p>
+          <p className="mt-6 max-w-[44ch] text-2xl leading-snug sm:text-3xl">{profile.contact}</p>
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5 text-lg">
             <a
               href={`mailto:${profile.email}`}
-              className="inline-flex min-h-13 items-center rounded-full bg-white px-6 font-medium text-field transition-colors hover:bg-white/88 focus-visible:outline-white"
+              className="inline-flex min-h-13 items-center rounded-full bg-white px-6 font-medium transition-colors hover:bg-white/80 focus-visible:outline-on-brand"
             >
               {profile.email}
             </a>

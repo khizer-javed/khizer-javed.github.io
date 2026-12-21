@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   description: profile.summary,
 };
 
-// Runs before paint: saved choice first, then the system setting, then light.
-const themeScript = `var t;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")`;
+// Runs before paint: white unless the visitor chose dark here.
+const themeScript = `var t;try{t=localStorage.getItem("mode")}catch(e){}document.documentElement.dataset.theme=t||"light"`;
 
 const footerLinks = [
   ["Email", `mailto:${profile.email}`],
@@ -34,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="sr-only z-30 rounded-full bg-accent px-5 py-3 text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-5 focus:py-3"
+          className="sr-only z-30 rounded-full bg-brand px-5 py-3 text-on-brand focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-5 focus:py-3"
         >
           Skip to content
         </a>

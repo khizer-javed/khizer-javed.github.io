@@ -67,6 +67,7 @@ for (const file of ["404.html", "favicon.ico", "og.png", "robots.txt"]) {
 const rules = [
   ["long dash", /[\u2013\u2014]|&[mn]dash;/],
   ["buzzword", /passionate|cutting-edge|leverag|seamless|\brobust\b|innovative|spearhead|synergy/i],
+  ["job-hunting line", /open to (work|remote|new|roles)|looking for (a|an|my next|new)\b|available for (hire|work)/i],
   ["phone number", /(\+92|\b0092|\b03\d{2})[\s-]?\d{3}[\s-]?\d{4}/],
   ["money total", /\bRs\.?\s?[\d.,]+\s?(million|billion|crore|lakh)/i],
   ["project that must not be listed", /law\s+assistant|algo\w*\s+trading/i],

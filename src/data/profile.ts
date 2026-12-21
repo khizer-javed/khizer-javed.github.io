@@ -8,10 +8,8 @@ export const profile = {
   summary:
     "I have more than six years of experience building web platforms in React, Next.js, TypeScript, Node.js and PostgreSQL, and more recently C# and .NET. I usually take a project from database design and APIs through to deployment, testing and support after launch.",
   location: "Islamabad, Pakistan",
-  availability: "Open to remote roles worldwide",
   currently: "building Kataria POS and Rawtape",
-  lookingFor:
-    "I am looking for a remote, full-time role as a senior full stack engineer, tech lead or technical project manager.",
+  contact: "Email is the best way to reach me. You can also find me on LinkedIn and GitHub.",
   email: "khizerjaved25@gmail.com",
   linkedin: "https://www.linkedin.com/in/khizer-javed-iqbal-04411a188",
   github: "https://github.com/khizer-javed",
@@ -22,6 +20,7 @@ export const profile = {
     "I am a full stack engineer based in Islamabad. For almost four years I led development of abev.ai, a social media management product covering six social networks.",
     "I am now building a new point-of-sale system for a supermarket chain with more than 30 branches and 200 counters. I also run Rawtape, a live market-data product I started.",
     "I usually handle the whole job: the database, the APIs, the screens people use, the release, and the support that comes after it.",
+    "When I lead a project, I plan and scope the work, keep everyone involved informed, and review the code. Because I also build, I can judge estimates and risks from the inside.",
   ],
   education: {
     degree: "BS Computer Science",

@@ -2,24 +2,22 @@
 
 :root {
   color-scheme: light;
-  --ground: #f6f8f7;
-  --tint: #e6ecea;
-  --ink: #14191a;
-  --muted: #4a5553;
-  --accent: #0b6b4f;
-  --on-accent: #ffffff;
+  --ground: #ffffff;
+  --tint: #e6f6f5;
+  --ink: #0f1f1f;
+  --muted: #475a59;
+  --accent: #0b736e;
   --shot: 0 1px 2px rgb(20 25 26 / 0.08), 0 18px 40px -16px rgb(20 25 26 / 0.28);
   --shot-lift: 0 2px 4px rgb(20 25 26 / 0.08), 0 30px 56px -18px rgb(20 25 26 / 0.36);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --ground: #0f1413;
-  --tint: #212b29;
-  --ink: #e9eeec;
-  --muted: #a5b2ae;
-  --accent: #56c99b;
-  --on-accent: #0b1512;
+  --ground: #0c1616;
+  --tint: #1b2b2b;
+  --ink: #e8f1f0;
+  --muted: #a3b5b3;
+  --accent: #3fd0c8;
   --shot: 0 0 0 1px rgb(233 238 236 / 0.08), 0 18px 40px -16px rgb(0 0 0 / 0.7);
   --shot-lift: 0 0 0 1px rgb(233 238 236 / 0.14), 0 30px 56px -18px rgb(0 0 0 / 0.8);
 }
@@ -30,8 +28,9 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
-  --color-on-accent: var(--on-accent);
-  --color-field: #0b5a43;
+  /* The cyan behind the portrait. Too light for white text, so it always carries dark text. */
+  --color-brand: #1cbcb4;
+  --color-on-brand: #0b1f1e;
   --shadow-shot: var(--shot);
   --shadow-lift: var(--shot-lift);
   --font-sans: var(--font-geist), system-ui, sans-serif;

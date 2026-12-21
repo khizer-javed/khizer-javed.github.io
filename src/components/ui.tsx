@@ -4,7 +4,7 @@ import { asset, hasCv } from "@/lib/assets";
 
 const button =
   "inline-flex min-h-12 items-center justify-center rounded-full px-6 font-medium transition-[background-color,scale] active:scale-[0.98]";
-export const primaryButton = `${button} bg-accent text-on-accent hover:bg-accent/88`;
+export const primaryButton = `${button} bg-brand text-on-brand hover:bg-brand/80`;
 export const quietButton = `${button} bg-tint hover:bg-ink/15`;
 export const textLink =
   "font-medium text-accent underline decoration-accent/40 decoration-2 underline-offset-4 hover:decoration-accent";
