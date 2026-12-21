@@ -1,6 +1,7 @@
+import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import { ProjectCard } from "@/components/ProjectCard";
-import { CvButton, primaryButton, quietButton, Tags } from "@/components/ui";
+import { Tags } from "@/components/ui";
 import { experience, moreWork, profile, skills } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { asset, hasHeadshot } from "@/lib/assets";
@@ -23,7 +24,6 @@ const person = {
   sameAs: [profile.linkedin, profile.github, profile.rawtape],
 };
 
-const portrait = "aspect-square w-24 shrink-0 rounded-2xl lg:w-full";
 const fieldLink =
   "font-medium underline decoration-on-brand/50 decoration-2 underline-offset-4 hover:decoration-on-brand focus-visible:outline-on-brand";
 
@@ -31,50 +31,9 @@ export default function Home() {
   return (
     <>
       <JsonLd data={person} />
-      <section className="wrap grid gap-x-12 gap-y-8 pt-8 pb-16 sm:pt-12 lg:grid-cols-12">
-        <div className="lg:col-span-8">
-          <h1 className="text-[clamp(2.75rem,1.4rem+6.2vw,6.25rem)] leading-[0.95] tracking-[-0.035em]">
-            {profile.name}
-          </h1>
-          <p className="mt-5 max-w-[34ch] font-display text-2xl leading-tight font-medium text-accent sm:text-3xl">
-            {profile.headline}
-          </p>
-          <p className="mt-5 text-lg leading-relaxed">{profile.intro}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a href="#projects" className={primaryButton}>
-              View projects
-            </a>
-            <CvButton className={quietButton} />
-            <a href="#contact" className={quietButton}>
-              Contact
-            </a>
-          </div>
-        </div>
-        <div className="flex items-center gap-5 lg:col-span-4 lg:flex-col lg:items-start lg:justify-between lg:pt-2">
-          {hasHeadshot ? (
-            <img
-              src={asset("headshot.jpg")}
-              alt={`Portrait of ${profile.name}`}
-              width={320}
-              height={320}
-              className={`${portrait} object-cover object-top`}
-            />
-          ) : (
-            <div
-              aria-hidden="true"
-              className={`${portrait} grid place-items-center bg-brand font-display text-4xl font-semibold tracking-tight text-on-brand lg:text-[8.5rem]`}
-            >
-              {profile.initials}
-            </div>
-          )}
-          <div className="leading-relaxed">
-            <p className="font-display text-xl leading-snug font-semibold">{profile.location}</p>
-            <p className="mt-1 text-muted">Currently: {profile.currently}</p>
-          </div>
-        </div>
-      </section>
+      <Hero />
 
-      <section id="projects" className="wrap pb-24 lg:pb-36">
+      <section id="projects" className="wrap pt-20 pb-24 lg:pt-28 lg:pb-36">
         <h2 className="section-title">Selected projects</h2>
         <div className="mt-8 flex flex-col gap-20 lg:gap-28">
           {projects.map((p, i) => (

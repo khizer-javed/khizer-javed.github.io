@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Gallery } from "@/components/Gallery";
@@ -63,7 +64,9 @@ export default async function ProjectPage({ params }: Props) {
           </span>
         )}
         <h1 className="mt-6 text-[clamp(2.25rem,1.5rem+3.4vw,4.25rem)] leading-none tracking-[-0.03em]">
-          {p.title ?? p.name}
+          <ViewTransition name={`title-${p.slug}`} share="title" default="none">
+            <span className="inline-block">{p.title ?? p.name}</span>
+          </ViewTransition>
         </h1>
         <p className="mt-5 max-w-[48ch] text-xl leading-snug sm:text-2xl">{p.pitch}</p>
         <div className="mt-8 grid gap-x-12 gap-y-6 lg:grid-cols-12">

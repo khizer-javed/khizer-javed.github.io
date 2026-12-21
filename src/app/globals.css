@@ -65,22 +65,84 @@
   padding-inline: clamp(1.25rem, 4vw, 2.5rem);
 }
 
+.on-cyan :focus-visible {
+  outline-color: var(--color-on-brand);
+}
+
+/* The line under the current section grows from the left. */
+.nav-link {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat content-box;
+  transition: background-size 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link:hover,
+.nav-link[aria-current] {
+  background-size: 100% 2px;
+}
+
 @utility section-title {
   font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
   line-height: 1.05;
+}
+
+/* The hero: the first name stands behind the portrait and the surname in front of it. --px and --py follow the pointer, from -1 to 1. */
+.hero {
+  --px: 0;
+  --py: 0;
+}
+.hero-name {
+  font-size: clamp(3.5rem, 0.6rem + 11.4vw, 10.1rem);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+}
+/* Clips the rising line but leaves room for the tails of J and q. */
+.hero-line {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+.hero-line > span {
+  display: block;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
+  .hero-line > span {
+    animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .hero-line + .hero-line > span {
+    animation-delay: 0.09s;
+  }
+  .hero-move {
+    transform: translate3d(calc(var(--px) * var(--depth)), calc(var(--py) * var(--depth) * 0.6), 0);
+  }
   /* Screenshots fade in as they enter. CSS only, so nothing stays hidden if it is unsupported. */
   @supports (animation-timeline: view()) {
+    /* The portrait leaves the screen a little slower than the page. */
+    .hero-drift {
+      animation: drift linear both;
+      animation-timeline: scroll();
+      animation-range: 0 100vh;
+    }
     .reveal {
       animation: reveal linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 40%;
     }
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes drift {
+  to {
+    translate: 0 9%;
   }
 }
 
@@ -91,8 +153,19 @@
   }
 }
 
+/* Page changes: the project title travels, the rest fades. */
+::view-transition-group(.title) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

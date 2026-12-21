@@ -1,5 +1,6 @@
-import Link from "next/link";
+import { ViewTransition } from "react";
 import type { Project } from "@/data/projects";
+import { ProjectLink } from "./ProjectLink";
 import { Shot } from "./Shot";
 import { Tags, textLink } from "./ui";
 
@@ -19,12 +20,14 @@ export function ProjectCard({ project: p, index }: { project: Project; index: nu
         <div>
           <h3 className="text-3xl sm:text-4xl">
             {/* The after: layer makes the whole card clickable. */}
-            <Link
+            <ProjectLink
               href={`/projects/${p.slug}/`}
               className="group-hover:text-accent after:absolute after:inset-0 after:rounded-2xl"
             >
-              {p.name}
-            </Link>
+              <ViewTransition name={`title-${p.slug}`} share="title" default="none">
+                <span className="inline-block">{p.name}</span>
+              </ViewTransition>
+            </ProjectLink>
           </h3>
           <p className="mt-2 text-muted">
             {p.role}
