@@ -715,6 +715,12 @@
   font-weight: 500;
   line-height: 1.4;
 }
+/* On phones the sentence is stuck under the header: a control reached by keyboard must stop below it. */
+@media (max-width: 39.99rem) {
+  .demo-live :is(button, input, textarea, [tabindex]) {
+    scroll-margin-top: 7rem;
+  }
+}
 @media (min-width: 40rem) {
   .till-screen {
     grid-template-columns: 1.15fr 1fr;

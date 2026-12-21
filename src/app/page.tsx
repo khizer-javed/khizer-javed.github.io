@@ -27,7 +27,7 @@ const person = {
 };
 
 const fieldLink =
-  "font-medium underline decoration-on-brand/50 decoration-2 underline-offset-4 hover:decoration-on-brand focus-visible:outline-on-brand";
+  "inline-flex min-h-11 items-center font-medium underline decoration-on-brand/50 decoration-2 underline-offset-4 hover:decoration-on-brand focus-visible:outline-on-brand";
 
 export default function Home() {
   return (

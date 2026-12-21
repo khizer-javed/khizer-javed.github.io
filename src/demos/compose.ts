@@ -18,8 +18,9 @@ export const newCompose: Compose = { text: "Fresh sourdough every morning.", sch
 
 /** Cuts by what a reader sees as one character, so an emoji is never split. */
 export function cut(text: string, max: number) {
-  const seen = [...new Intl.Segmenter("en").segment(text)];
-  return seen.length <= max ? text : seen.slice(0, max).map((c) => c.segment).join("");
+  // Firefox before 125 has no Segmenter. Whole code points are the next best thing there.
+  const seen = "Segmenter" in Intl ? [...new Intl.Segmenter("en").segment(text)].map((c) => c.segment) : [...text];
+  return seen.length <= max ? text : seen.slice(0, max).join("");
 }
 
 /** The first sentence, short enough to sit on the picture. */

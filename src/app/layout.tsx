@@ -34,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="sr-only z-30 rounded-full bg-brand px-5 py-3 text-on-brand focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-5 focus:py-3"
+          className="sr-only z-40 rounded-full bg-brand px-5 py-3 text-on-brand focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-5 focus:py-3"
         >
           Skip to content
         </a>
@@ -43,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <footer className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-10">
-          <Link href="/" className="font-medium">
+          <Link href="/" className="inline-flex min-h-11 items-center font-medium">
             {profile.name}
           </Link>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">

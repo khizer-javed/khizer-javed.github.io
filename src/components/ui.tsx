@@ -10,7 +10,7 @@ export const quietButton = `${button} bg-tint hover:bg-ink/15`;
 export const heroButton = `${button} lg:px-5 bg-on-brand text-white hover:bg-on-brand/85`;
 export const heroQuietButton = `${button} lg:px-5 bg-white/90 text-on-brand hover:bg-white`;
 export const textLink =
-  "font-medium text-accent underline decoration-accent/40 decoration-2 underline-offset-4 hover:decoration-accent";
+  "inline-flex min-h-11 min-w-11 items-center font-medium text-accent underline decoration-accent/40 decoration-2 underline-offset-4 hover:decoration-accent";
 
 export function Tags({ items, label }: { items: string[]; label: string }) {
   return (
