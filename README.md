@@ -4,6 +4,8 @@ Live at <https://khizer-javed.github.io/portfolio/>.
 
 A static site: Next.js (App Router), TypeScript and Tailwind, exported to plain files and served by GitHub Pages. There is no server and no contact form.
 
+Four projects have a small working version on the home page: a supermarket till (sell with the internet cut), a market replay, a post composer and a ticket board. They run in the browser on made-up data. No animation library is used.
+
 ## Run it
 
 You need Node 22.18 or newer.
@@ -13,12 +15,13 @@ npm ci
 npm run dev        # http://localhost:3000/portfolio/
 npm run build      # writes the site to out/
 npm run preview    # serves out/ at http://localhost:4173/portfolio/
+npm test           # the demo rules and the skill links
 npm run lint
 npm run typecheck  # run a build first on a fresh clone
 npm run check      # run a build first
 ```
 
-`npm run check` fails on a broken internal link or image, a share image that is not an absolute address, long dashes, a few banned words, a phone number, or an outside link on an internal project.
+`npm run check` fails on a broken internal link or image, a share image that is not an absolute address, long dashes, a few banned words and lines, a phone number, a money total, a project that must not be listed, a demo without its "made-up data" label, or an outside link on an internal project. The exact patterns are in `scripts/check.mjs`.
 
 ## Edit content
 
@@ -26,11 +29,13 @@ npm run check      # run a build first
 | --- | --- |
 | Name, headline, contact links, about, experience, skills, more work | `src/data/profile.ts` |
 | Projects and their case studies | `src/data/projects.ts` |
-| Colours and type sizes | `src/app/globals.css` |
+| Colours, type sizes and motion | `src/app/globals.css` |
+| Which projects light up for a skill | the `stack` list of each project (see `src/data/used.ts` for second names) |
+| Hero portrait | replace `assets-incoming/portrait.jpg`, then `npm run images` |
 | CV | add `public/Khizer-Javed-Iqbal-CV.pdf` |
-| Photo | add `public/headshot.jpg` (square) |
+| Share image and search photo | add `public/headshot.jpg` (square) |
 
-The CV and photo are optional. Without them the site shows a note about the CV and the initials in place of the photo. The repo is public, so leave your phone number out of the CV.
+The CV and headshot are optional. Without them the site shows a note about the CV, and the share image shows the initials. The portrait is cut out of a flat cyan background (`#1cbcb4`), so a new one needs the same backdrop. The repo is public, so leave your phone number out of the CV. `npm run check` does not read PDFs, so check a new CV yourself.
 
 ## Add a project
 
@@ -41,9 +46,21 @@ The CV and photo are optional. Without them the site shows a note about the CV a
 
 The page, the home card, the sitemap and the share image follow from that entry. Only write results you have measured. Never add screenshots that show real data from a client or employer.
 
+## Demos
+
+Each demo is two parts: the rules in `src/demos/<name>.ts`, a plain function with tests beside it, and the view in `src/components/demos/`.
+
+To add one:
+
+1. Write the rules and their tests in `src/demos/`.
+2. Write the view in `src/components/demos/`. `useExample` plays a short example the first time it is seen, and not at all for visitors who asked for less motion.
+3. Set `demo: "<name>"` on the project in `src/data/projects.ts` and add it to the `demos` map in `src/components/ProjectCard.tsx`.
+
+`DemoFrame` adds the "made-up data" label and shows the cover picture when scripts are off, or when the demo breaks in an old browser. Use invented data only: no real names, branches or figures.
+
 ## Deploy
 
-Push to `main`. The workflow in `.github/workflows/deploy.yml` builds, checks and publishes. Other branches are built and checked only.
+Push to `main`. The workflow in `.github/workflows/deploy.yml` tests, builds, checks and publishes. Other branches are built and checked only.
 
 First time only: in the repo, open Settings, then Pages, and set Source to **GitHub Actions**.
 
