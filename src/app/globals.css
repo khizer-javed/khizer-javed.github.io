@@ -88,6 +88,8 @@
 .hero {
   --px: 0;
   --py: 0;
+  /* On reload the browser finds its place by an element. The rising name moves, so it must not be that element. */
+  overflow-anchor: none;
 }
 .hero-name {
   font-size: clamp(3.5rem, 0.6rem + 11.4vw, 10.1rem);
