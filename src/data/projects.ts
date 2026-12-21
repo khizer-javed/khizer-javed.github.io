@@ -22,7 +22,7 @@ export type Project = {
   stack: string[];
   cover: { image: ImageName; alt: string };
   /** A small working version on the home page, in place of the cover. */
-  demo?: "till";
+  demo?: "till" | "replay";
   problem: string;
   built: { title: string; text: string }[];
   /** Leave out when there is no measured result. Never invent one. */
@@ -47,6 +47,7 @@ export const projects: Project[] = [
       image: "rawtape-cover",
       alt: "Rawtape cover: the logo and the line Order flow and liquidation charts for crypto futures traders, beside a dark price chart",
     },
+    demo: "replay",
     problem:
       "A normal price chart shows where the market went, but not the orders and liquidations behind the move. I wanted crypto futures traders to see both on one live chart.",
     built: [

@@ -4,7 +4,8 @@ import { useEffect, useReducer, useRef, useState, type CSSProperties } from "rea
 import { bill, COPIES, newTill, nextToSend, products, till, type Till, type TillAction } from "@/demos/till";
 import { useFirstView } from "./useFirstView";
 
-const TRIP = 650;
+/** A little longer than the trip animation in globals.css (650 ms), so a busy browser still shows the whole journey. */
+const TRIP = 750;
 /** Copies leave one after another, this many ms apart. */
 const GAP = 45;
 const money = (n: number) => n.toLocaleString("en-US");
@@ -26,7 +27,7 @@ function story(s: Till) {
       : `The server received sale ${s.repeated.no} ${s.repeated.received} times and stored it once.`;
   }
   if (waiting) return `Sending ${sales(waiting)}. The till keeps each one until the server confirms it.`;
-  if (s.made) return `All ${s.made === 1 ? "done" : `${s.made} sales arrived`}: nothing missing, nothing doubled.`;
+  if (s.made) return `${s.made === 1 ? "The sale" : `All ${s.made} sales`} arrived. Nothing missing, nothing doubled.`;
   return "Tap a product, then Pay, and follow the sale to the server.";
 }
 
@@ -91,7 +92,7 @@ export function TillDemo() {
 
   return (
     <div ref={view} className="till">
-      <p aria-live={touched ? "polite" : "off"} className="till-story">
+      <p aria-live={touched ? "polite" : "off"} className="demo-story">
         {story(s)}
       </p>
 
@@ -137,10 +138,10 @@ export function TillDemo() {
               <span className="text-3xl leading-none tabular-nums">{money(total)}</span>
             </p>
             <div className="mt-3 grid grid-cols-[1fr_auto] gap-2">
-              <button type="button" disabled={!s.on || !items} onClick={() => act({ type: "pay" })} className="till-key bg-[#0a4fa3] text-white">
+              <button type="button" disabled={!s.on || !items} onClick={() => act({ type: "pay" })} className="demo-key bg-[#0a4fa3] text-white">
                 Pay
               </button>
-              <button type="button" disabled={!s.on || !items} onClick={() => act({ type: "clear" })} className="till-key bg-[#e2e8f0] px-4">
+              <button type="button" disabled={!s.on || !items} onClick={() => act({ type: "clear" })} className="demo-key bg-[#e2e8f0] px-4">
                 Clear
               </button>
             </div>
@@ -157,7 +158,7 @@ export function TillDemo() {
             ))}
             {waiting > 3 && `+${waiting - 3}`}
           </p>
-          <button type="button" onClick={() => act({ type: "power" })} className="till-key shrink-0 bg-white/15 px-4 text-white hover:bg-white/25">
+          <button type="button" onClick={() => act({ type: "power" })} className="demo-key shrink-0 bg-white/15 px-4 text-white hover:bg-white/25">
             {s.on ? "Switch till off" : "Switch till on"}
           </button>
         </footer>
@@ -175,7 +176,7 @@ export function TillDemo() {
             </span>
           ))}
         </div>
-        <button type="button" onClick={() => act({ type: "cable" })} className="till-key relative bg-on-brand px-4 text-white">
+        <button type="button" onClick={() => act({ type: "cable" })} className="demo-key relative bg-ink px-4 text-ground">
           {s.online ? "Cut the internet" : "Reconnect"}
         </button>
       </div>
@@ -205,7 +206,7 @@ export function TillDemo() {
             ))}
           {!s.stored.length && <li className="!bg-transparent text-[#b9cccb]">No sales yet.</li>}
         </ol>
-        <button type="button" disabled={!s.on || !s.online} onClick={() => act({ type: "repeat" })} className="till-key mt-auto bg-brand text-on-brand">
+        <button type="button" disabled={!s.on || !s.online} onClick={() => act({ type: "repeat" })} className="demo-key mt-auto bg-brand text-on-brand">
           Send one sale {COPIES} times
         </button>
       </section>

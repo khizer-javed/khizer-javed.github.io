@@ -35,7 +35,10 @@ export default function Home() {
 
       <section id="projects" className="wrap pt-20 pb-24 lg:pt-28 lg:pb-36">
         <h2 className="section-title">Selected projects</h2>
-        <div className="mt-8 flex flex-col gap-20 lg:gap-28">
+        <p className="mt-4 max-w-[60ch] text-lg leading-relaxed">
+          The first two have a small working version here. Play the market back, or cut a till off from the internet.
+        </p>
+        <div className="mt-12 flex flex-col gap-20 lg:gap-28">
           {projects.map((p, i) => (
             <ProjectCard key={p.slug} project={p} index={i} />
           ))}

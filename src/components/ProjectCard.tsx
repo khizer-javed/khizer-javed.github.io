@@ -1,12 +1,13 @@
 import { ViewTransition } from "react";
 import type { Project } from "@/data/projects";
 import { DemoFrame } from "./demos/DemoFrame";
+import { ReplayDemo } from "./demos/ReplayDemo";
 import { TillDemo } from "./demos/TillDemo";
 import { ProjectLink } from "./ProjectLink";
 import { Shot } from "./Shot";
 import { Tags, textLink } from "./ui";
 
-const demos = { till: TillDemo };
+const demos = { till: TillDemo, replay: ReplayDemo };
 
 /** The whole block this sits in is one link to the case study, by the after: layer. */
 function Title({ project: p }: { project: Project }) {

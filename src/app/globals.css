@@ -156,7 +156,8 @@
 }
 
 /* The Kataria POS till: counter, cable, server. Side by side when there is room, else on top of each other. */
-.till {
+.till,
+.replay {
   display: grid;
   border-radius: 1rem;
   background: var(--tint);
@@ -206,7 +207,7 @@
   transition: scale 0.12s;
 }
 .till-product:active:enabled,
-.till-key:active:enabled {
+.demo-key:active:enabled {
   scale: 0.97;
 }
 .till-count {
@@ -222,14 +223,14 @@
   line-height: 1.5rem;
   color: #fff;
 }
-.till-key {
+.demo-key {
   min-height: 2.75rem;
   border-radius: 0.5rem;
   padding-inline: 1rem;
   font-weight: 500;
   transition: scale 0.12s, background-color 0.2s;
 }
-.till-key:disabled {
+.demo-key:disabled {
   opacity: 0.5;
 }
 .till-lines {
@@ -288,7 +289,7 @@
   line-height: 1.5rem;
   color: #4a3000;
   opacity: 0;
-  animation: trip 0.65s linear var(--wait);
+  animation: trip 0.65s linear var(--wait) forwards;
 }
 .till-cable span[data-leg="back"] {
   border-radius: 99px;
@@ -311,8 +312,59 @@
   background: rgb(255 255 255 / 0.1);
   padding: 0.25rem 0.625rem;
 }
+/* The Rawtape replay: dark in both themes, like the real app. */
+.replay-panel {
+  border-radius: 0.75rem;
+  background: #0c1616;
+  color: #fff;
+}
+.replay-chart {
+  display: block;
+  width: 100%;
+  height: clamp(17rem, 34vw, 27rem);
+  cursor: grab;
+  /* Sideways drags move the chart, up and down still scrolls the page. */
+  touch-action: pan-y;
+}
+.replay-chart:active {
+  cursor: grabbing;
+}
+.replay-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem clamp(0.75rem, 1.4vw, 1.25rem) clamp(0.75rem, 1.4vw, 1.25rem);
+}
+.replay-time {
+  min-width: 0;
+  height: 2.75rem;
+  flex: 1;
+  cursor: pointer;
+  accent-color: var(--color-brand);
+}
+.replay-layer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgb(255 255 255 / 0.15);
+  padding-inline: 0.75rem;
+}
+.replay-layer[aria-pressed="false"] {
+  background: transparent;
+  color: #a3b5b3;
+  text-decoration: line-through;
+}
+.replay-layer[aria-pressed="false"] svg {
+  opacity: 0.35;
+}
+.replay :focus-visible,
+.till-counter :focus-visible,
+.till-server :focus-visible {
+  outline-color: #fff;
+}
+
 /* On a phone the sentence stays in view under the header while the till and the server scroll by. */
-.till-story {
+.demo-story {
   position: sticky;
   z-index: 5;
   top: 4.5rem;
@@ -334,7 +386,7 @@
   .till-product {
     min-height: 4.25rem;
   }
-  .till-story {
+  .demo-story {
     position: static;
     min-height: 3em;
   }
@@ -365,7 +417,7 @@
   .till-cable[data-cut] {
     background: linear-gradient(90deg, var(--muted) 8%, transparent 8% 92%, var(--muted) 92%);
   }
-  .till-story {
+  .demo-story {
     grid-column: 1 / -1;
     padding-bottom: 1rem;
     font-size: 1.25rem;
