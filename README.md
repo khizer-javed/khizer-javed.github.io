@@ -1,6 +1,6 @@
 # Portfolio of Khizer Javed Iqbal
 
-Live at <https://khizer-javed.github.io/portfolio/>.
+Live at <https://khizer-javed.github.io/>. The repo is named `khizer-javed.github.io`, which is what makes GitHub serve it at the root.
 
 A static site: Next.js (App Router), TypeScript and Tailwind, exported to plain files and served by GitHub Pages. There is no server and no contact form.
 
@@ -12,9 +12,9 @@ You need Node 22.18 or newer.
 
 ```sh
 npm ci
-npm run dev        # http://localhost:3000/portfolio/
+npm run dev        # http://localhost:3000/
 npm run build      # writes the site to out/
-npm run preview    # serves out/ at http://localhost:4173/portfolio/
+npm run preview    # serves out/ at http://localhost:4173/
 npm test           # the demo rules and the skill links
 npm run lint
 npm run typecheck  # run a build first on a fresh clone
