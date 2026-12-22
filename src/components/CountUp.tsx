@@ -24,7 +24,8 @@ export function CountUp({ value }: { value: string }) {
         if (t < 1) frame = requestAnimationFrame(step);
       };
       step(start);
-    });
+      // As late as the entrances, so the count is not over before the number shows.
+    }, { rootMargin: "0px 0px -12% 0px" });
     watch.observe(el);
     return () => {
       watch.disconnect();

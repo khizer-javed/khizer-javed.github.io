@@ -2,10 +2,12 @@ import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CountUp } from "@/components/CountUp";
+import { Entrances } from "@/components/Entrances";
 import { Gallery } from "@/components/Gallery";
 import { JsonLd } from "@/components/JsonLd";
+import { Pointer } from "@/components/Pointer";
 import { Shot, shotProps } from "@/components/Shot";
-import { Tags, textLink } from "@/components/ui";
+import { SectionTitle, Tags, textLink } from "@/components/ui";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { asset } from "@/lib/assets";
@@ -39,6 +41,8 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article>
+      <Entrances />
+      <Pointer />
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -69,9 +73,9 @@ export default async function ProjectPage({ params }: Props) {
             <span className="inline-block">{p.title ?? p.name}</span>
           </ViewTransition>
         </h1>
-        <p className="mt-5 max-w-[48ch] text-xl leading-snug sm:text-2xl">{p.pitch}</p>
+        <p className="arrive mt-5 max-w-[48ch] text-xl leading-snug sm:text-2xl">{p.pitch}</p>
         <div className="mt-8 grid gap-x-12 gap-y-6 lg:grid-cols-12">
-          <dl className="grid justify-start gap-x-10 gap-y-4 sm:grid-cols-[auto_auto] lg:col-span-7">
+          <dl className="arrive [--n:2] grid justify-start gap-x-10 gap-y-4 sm:grid-cols-[auto_auto] lg:col-span-7">
             {[
               ["Role", p.role],
               ["Company", p.company],
@@ -98,13 +102,13 @@ export default async function ProjectPage({ params }: Props) {
               </dd>
             </div>
           </dl>
-          <div className="lg:col-span-5">
+          <div className="arrive [--n:3] lg:col-span-5">
             <Tags items={p.stack} label="Stack" />
           </div>
         </div>
       </header>
 
-      <div className="wrap mt-10 sm:mt-14">
+      <div className="arrive-cover wrap mt-10 sm:mt-14">
         <Shot
           image={p.cover.image}
           alt={p.cover.alt}
@@ -115,15 +119,21 @@ export default async function ProjectPage({ params }: Props) {
       </div>
 
       <section className="wrap mt-20 grid gap-x-12 gap-y-6 lg:mt-28 lg:grid-cols-12">
-        <h2 className="section-title lg:col-span-4">The problem</h2>
-        <p className="max-w-[56ch] text-xl leading-relaxed lg:col-span-8">{p.problem}</p>
+        <div className="lg:col-span-4">
+          <SectionTitle>The problem</SectionTitle>
+        </div>
+        <div data-enter="sharpen" className="lg:col-span-8">
+          <p className="max-w-[56ch] text-xl leading-relaxed">{p.problem}</p>
+        </div>
       </section>
 
       <section className="wrap mt-20 grid gap-x-12 gap-y-8 lg:mt-28 lg:grid-cols-12">
-        <h2 className="section-title lg:col-span-4">What I built</h2>
+        <div className="lg:col-span-4">
+          <SectionTitle>What I built</SectionTitle>
+        </div>
         <ul className="grid gap-10 sm:grid-cols-2 lg:col-span-8">
           {p.built.map((b) => (
-            <li key={b.title}>
+            <li key={b.title} data-enter="right">
               <h3 className="text-xl">{b.title}</h3>
               <p className="mt-2 leading-relaxed">{b.text}</p>
             </li>
@@ -134,10 +144,12 @@ export default async function ProjectPage({ params }: Props) {
       {p.results && (
         <section className="mt-20 bg-tint py-16 lg:mt-28 lg:py-24">
           <div className="wrap grid gap-x-12 gap-y-10 lg:grid-cols-12">
-            <h2 className="section-title lg:col-span-4">Results</h2>
+            <div className="lg:col-span-4">
+              <SectionTitle>Results</SectionTitle>
+            </div>
             <dl className="grid gap-10 sm:grid-cols-2 lg:col-span-8">
               {p.results.map((r) => (
-                <div key={r.label} className="flex flex-col-reverse justify-end gap-2">
+                <div key={r.label} data-enter="up" className="flex flex-col-reverse justify-end gap-2">
                   <dt className="max-w-[32ch] leading-relaxed">{r.label}</dt>
                   <dd className="font-display text-4xl font-semibold tracking-tight text-accent sm:text-5xl">
                     <CountUp value={r.value} />
@@ -150,8 +162,8 @@ export default async function ProjectPage({ params }: Props) {
       )}
 
       <section className="wrap mt-20 lg:mt-28">
-        <h2 className="section-title">Screenshots</h2>
-        {p.sampleData && <p className="mt-3 text-lg text-muted">Screens rebuilt with sample data.</p>}
+        <SectionTitle>Screenshots</SectionTitle>
+        {p.sampleData && <p data-enter="up" className="mt-3 text-lg text-muted">Screens rebuilt with sample data.</p>}
         <div className="mt-10">
           <Gallery
             name={p.name}
@@ -160,12 +172,13 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </section>
 
-      <nav aria-label="More projects" className="wrap mt-24 mb-16 grid gap-4 sm:grid-cols-2">
+      <nav aria-label="More projects" className="wrap mt-24 mb-20 grid gap-4 sm:grid-cols-2">
         {neighbours.map((n) => (
           <Link
             key={n.label}
             href={`/projects/${n.project.slug}/`}
-            className={`rounded-2xl bg-tint p-6 transition-colors hover:bg-ink/12 sm:p-8 ${n.className}`}
+            data-enter="deal"
+            className={`follow tilt rounded-2xl bg-tint bg-(image:--light) p-6 hover:bg-ink/12 sm:p-8 ${n.className}`}
           >
             <span className="block text-muted">{n.label}</span>
             <span className="mt-1 block font-display text-2xl font-semibold tracking-tight">{n.project.name}</span>

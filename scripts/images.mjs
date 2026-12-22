@@ -115,7 +115,7 @@ await sharp(`${SRC}/abev-logo.png`).resize({ width: 320 }).webp({ quality: 90 })
     .toBuffer();
   // AVIF is a third of the size here, and this is the first big picture a phone loads. WebP is for older browsers.
   await Promise.all([
-    ...[700, 900, 1300].map((size) =>
+    ...[500, 700, 900, 1300].map((size) =>
       sharp(portrait).resize({ width: size }).avif({ quality: 55 }).toFile(`${OUT}/portrait-${size}.avif`),
     ),
     sharp(portrait).resize({ width: 900 }).webp({ quality: 80, alphaQuality: 90 }).toFile(`${OUT}/portrait-900.webp`),

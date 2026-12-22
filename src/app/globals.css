@@ -58,6 +58,9 @@
   }
 }
 
+/* The hero's side by side layout. A tall tablet has the width for it but not the shape. */
+@custom-variant wide (@media (min-width: 64rem) and (min-aspect-ratio: 1/1));
+
 @utility wrap {
   margin-inline: auto;
   width: 100%;
@@ -112,6 +115,9 @@ body > header::after {
   :root[data-motion="calm"] .calm-note {
     display: block;
   }
+  :root[data-motion="calm"] .hero {
+    --strip: 3.5rem;
+  }
 }
 @media (scripting: none) {
   .motion-toggle {
@@ -125,29 +131,79 @@ body > header::after {
   --py: 0;
   /* On reload the browser finds its place by an element. The rising name moves, so it must not be that element. */
   overflow-anchor: none;
+  /* The header is 4.5rem. A longer text on a very small phone may still make it taller. */
+  min-height: calc(100svh - 4.5rem);
+}
+.hero-stage {
+  padding-top: 1.5rem;
+}
+.hero-headline {
+  font-size: clamp(1.5rem, 1.2rem + 1.3vw, 1.875rem);
+}
+/* The portrait takes the room the text leaves, and is cut off by the end of the hero when that is little. */
+.hero-portrait {
+  flex: 1 1 0;
+  min-height: 10rem;
+  container-type: size;
+}
+.hero-photo {
+  display: block;
+  width: min(100cqw, max(12rem, 100cqh * 1300 / 1473));
+  margin-inline: auto;
+}
+@media (max-width: 40rem) and (max-height: 45rem) {
+  .hero-stage {
+    padding-top: 1rem;
+  }
+  .hero-headline {
+    margin-top: 0.875rem;
+    font-size: 1.25rem;
+  }
+  .hero-text {
+    margin-top: 0.75rem;
+  }
+  .hero-buttons {
+    margin-top: 1rem;
+  }
+  /* Beside the portrait, to save its lines. */
+  .hero-place {
+    position: absolute;
+    bottom: 1.25rem;
+    width: calc(100% - 14.5rem);
+    font-size: 0.875rem;
+  }
+  .hero-photo {
+    margin-right: 0;
+  }
 }
 .hero-name {
   font-size: clamp(3.5rem, 0.6rem + 11.4vw, 8rem);
   line-height: 0.88;
   letter-spacing: -0.045em;
 }
-@media (min-width: 64rem) {
-  /* The unit everything here is placed in. It follows the width, or the height on short screens. The numbers keep the
-     surname on the white of the shirt: below the chin, left of the tie, with the text left of the sleeve. */
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  /* The unit everything here is placed in. The whole is 55 units tall and fits the width, the room right of the page's
+     left margin (39rem is half of .wrap) and the height, whichever is least. The numbers keep the surname on the white of
+     the shirt: below the chin, left of the tie, with the text left of the sleeve. */
   .hero {
-    --u: clamp(10px, min(1vw, (100svh - 4.5rem) / 52), 14px);
+    --room: calc(100svh - 4.5rem - var(--strip, 0rem));
+    --u: max(9px, min(1vw, (50vw + 36.5rem) / 91.2, var(--room) / 55));
+    /* What is left on tall screens goes above, so the portrait always stands on the end of the hero. */
+    --above: max(0px, var(--room) - var(--u) * 55);
   }
   .hero-stage {
-    min-height: calc(var(--u) * 57);
+    padding-top: 0;
     padding-bottom: 1rem;
   }
   .hero-headline {
     position: absolute;
-    top: calc(var(--u) * 5);
+    top: calc(var(--above) + var(--u) * 5);
     font-size: calc(var(--u) * 2.15);
   }
   .hero-name {
-    margin-top: calc(var(--u) * 14);
+    margin-top: calc(var(--above) + var(--u) * 14);
+    /* On very wide screens the name is wider than the page's column. */
+    width: max-content;
     font-size: calc(var(--u) * 12.4);
   }
   .hero-text {
@@ -155,12 +211,38 @@ body > header::after {
     margin-top: calc(var(--u) * 1.6);
     font-size: max(0.9375rem, calc(var(--u) * 1.25));
   }
+  .hero-place {
+    font-size: max(0.875rem, calc(var(--u) * 1.1));
+  }
   .hero-portrait {
     position: absolute;
     left: calc(2.5rem + var(--u) * 39.2);
-    top: 0;
+    top: var(--above);
     width: calc(var(--u) * 52);
     margin: 0;
+    container-type: normal;
+  }
+  .hero-photo {
+    width: 100%;
+  }
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) and (max-height: 48rem) {
+  .hero-stage {
+    padding-bottom: 0.5rem;
+  }
+  .hero-text {
+    font-size: max(0.875rem, calc(var(--u) * 1.25));
+  }
+  .hero-buttons {
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  .hero-buttons > * {
+    padding-inline: 1rem;
+  }
+  .hero-place {
+    margin-top: 0.625rem;
+    font-size: 0.8125rem;
   }
 }
 /* Clips the rising line but leaves room for the tails of J and q. */
@@ -198,6 +280,37 @@ body > header::after {
 .magnet {
   translate: calc(var(--mx, 0) * 0.5rem) calc(var(--my, 0) * 0.375rem);
   transition: translate 0.25s ease-out, scale 0.15s, background-color 0.15s;
+}
+/* In the page's flow just above the footer, and held at the bottom of the screen until then. */
+.scroll-top {
+  position: sticky;
+  z-index: 20;
+  bottom: 0;
+  height: 0;
+  pointer-events: none;
+}
+.scroll-top button {
+  position: absolute;
+  right: clamp(1.25rem, 4vw, 2.5rem);
+  bottom: 1rem;
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  cursor: pointer;
+  place-items: center;
+  border-radius: 99px;
+  background: var(--color-ink);
+  color: var(--color-ground);
+  box-shadow: var(--shadow-shot);
+  pointer-events: auto;
+}
+.scroll-top:not([data-away]) button {
+  visibility: hidden;
+}
+@media print, (scripting: none) {
+  .scroll-top {
+    display: none;
+  }
 }
 .work-card {
   border-radius: 1rem;
@@ -932,9 +1045,18 @@ body > header::after {
     scale: 0.98;
   }
   .hero-photo {
-    display: block;
     animation: settle 1.4s var(--out);
     transform-origin: 50% 100%;
+  }
+  /* A case study's opening lines and cover, right as the page opens. */
+  .arrive {
+    animation: up 0.8s var(--out) calc(var(--n, 1) * 0.1s) backwards;
+  }
+  .arrive-cover {
+    animation: settle 1.2s var(--out);
+  }
+  .scroll-top[data-away] button {
+    animation: hop 0.5s var(--spring);
   }
   .hero-buttons > * {
     animation: hop 0.7s var(--spring) calc(0.25s + var(--n, 0) * 0.09s) backwards;

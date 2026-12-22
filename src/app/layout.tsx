@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Geist } from "next/font/google";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { MotionToggle } from "@/components/MotionToggle";
+import { ScrollTop } from "@/components/ScrollTop";
 import { textLink } from "@/components/ui";
 import { profile } from "@/data/profile";
 import { siteTitle } from "@/lib/seo";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" tabIndex={-1} className="flex-1 outline-none">
           {children}
         </main>
+        <ScrollTop />
         <footer className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-10">
           <Link href="/" className="inline-flex min-h-11 items-center font-medium">
             {profile.name}

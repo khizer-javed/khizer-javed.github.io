@@ -9,21 +9,23 @@ import { CvButton, heroButton, heroQuietButton } from "./ui";
 const depth = (px: number) => ({ "--depth": `${px}px` }) as CSSProperties;
 
 /**
- * On wide screens the surname passes in front of the white shirt, below the face. The name and the portrait are sized in
+ * Together with the header it is exactly one screen tall. On wide screens the surname passes in front of the white shirt, below the face. The name and the portrait are sized in
  * the same unit (--u in globals.css), so they meet at the same place on every screen.
  */
 export function Hero() {
   const [first, ...rest] = profile.name.split(" ");
 
   return (
-    <HeroDepth className="hero on-cyan relative isolate overflow-clip bg-brand text-on-brand">
+    <HeroDepth className="hero on-cyan relative isolate flex flex-col overflow-clip bg-brand text-on-brand">
       <div className="calm-note">
-        <p className="wrap flex flex-wrap items-center gap-x-4 py-1.5">
-          Your device asks websites to keep still.
+        <p className="wrap flex flex-wrap items-center gap-x-4 py-1.5 max-sm:text-sm">
+          <span>
+            Animations are off<span className="max-sm:hidden">, because your device asks for that</span>.
+          </span>
           <MotionToggle className="inline-flex min-h-11 items-center font-medium underline decoration-2 underline-offset-4" />
         </p>
       </div>
-      <div className="hero-stage wrap relative flex flex-col pt-6 lg:pt-0">
+      <div className="hero-stage wrap relative flex flex-1 flex-col">
         <h1 className="hero-name relative z-20">
           <span className="hero-line hero-move" style={depth(-10)}>
             <span>{first}</span>
@@ -32,12 +34,12 @@ export function Hero() {
             <span>{rest.join(" ")}</span>
           </span>
         </h1>
-        <p className="hero-headline z-20 mt-5 max-w-[26ch] font-display text-2xl leading-tight font-semibold sm:text-3xl lg:mt-0">
+        <p className="hero-headline z-20 mt-5 max-w-[26ch] font-display leading-tight font-semibold wide:mt-0">
           {profile.headline}
         </p>
         <div className="hero-text relative z-20 mt-4 sm:text-lg">
           <p className="max-w-[52ch] leading-relaxed">{profile.intro}</p>
-          <div className="hero-buttons mt-6 flex flex-wrap gap-3 text-base lg:mt-5 lg:gap-2.5">
+          <div className="hero-buttons mt-6 flex flex-wrap gap-3 text-base wide:mt-5 wide:gap-2.5">
             <a href="#projects" className={heroButton}>
               View projects
             </a>
@@ -46,16 +48,16 @@ export function Hero() {
               Contact
             </a>
           </div>
-          <p className="mt-6 text-base lg:mt-4 lg:text-[0.875em]">
-            {profile.location}. Currently {profile.currently}.
-          </p>
         </div>
-        <div className="hero-portrait hero-move relative z-10 mx-auto mt-4 -mb-6 w-[min(100%,26rem)]" style={depth(-4)}>
+        <p className="hero-place relative z-20 mt-6 text-base wide:mt-4">
+          {profile.location}. Currently {profile.currently}.
+        </p>
+        <div className="hero-portrait hero-move relative z-10 mt-4 -mb-6" style={depth(-4)}>
           <picture className="hero-photo">
             <source
               type="image/avif"
-              sizes="(min-width: 1024px) min(728px, 52vw), (min-width: 456px) 416px, 92vw"
-              srcSet={[700, 900, 1300].map((w) => `${asset(`img/portrait-${w}.avif`)} ${w}w`).join(", ")}
+              sizes="(min-width: 64rem) and (min-aspect-ratio: 1/1) min(52vw, 92vh), max(12rem, min(92vw, 88vh - 30rem))"
+              srcSet={[500, 700, 900, 1300].map((w) => `${asset(`img/portrait-${w}.avif`)} ${w}w`).join(", ")}
             />
             <img
               fetchPriority="high"

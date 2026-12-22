@@ -43,13 +43,13 @@ export function Gallery({ items, name }: { items: GalleryItem[]; name: string })
     <>
       <ul className="grid items-start gap-x-8 gap-y-12 md:grid-cols-2">
         {items.map((g, i) => (
-          <li key={g.src} className={isWide(i) ? "md:col-span-2" : ""}>
+          <li key={g.src} data-enter="lift" className={isWide(i) ? "md:col-span-2" : ""}>
             <figure>
               <button
                 type="button"
                 onClick={() => open(i)}
                 aria-label={`Enlarge screenshot: ${g.alt}`}
-                className="reveal block w-full cursor-zoom-in rounded-xl"
+                className="block w-full cursor-zoom-in rounded-xl"
               >
                 <img
                   loading="lazy"
