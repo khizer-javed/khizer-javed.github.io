@@ -56,7 +56,7 @@ export function Hero() {
           <picture className="hero-photo">
             <source
               type="image/avif"
-              sizes="(min-width: 64rem) and (min-aspect-ratio: 1/1) min(52vw, 92vh), max(12rem, min(92vw, 88vh - 30rem))"
+              sizes="(min-width: 64rem) and (min-aspect-ratio: 1/1) min(52vw, 92vh), (min-width: 50rem) and (min-aspect-ratio: 4/3) min(52vw, 92vh), max(12rem, min(92vw, 88vh - 30rem))"
               srcSet={[500, 700, 900, 1300].map((w) => `${asset(`img/portrait-${w}.avif`)} ${w}w`).join(", ")}
             />
             <img

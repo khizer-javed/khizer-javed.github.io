@@ -58,8 +58,12 @@
   }
 }
 
-/* The hero's side by side layout. A tall tablet has the width for it but not the shape. */
-@custom-variant wide (@media (min-width: 64rem) and (min-aspect-ratio: 1/1));
+/* The hero's side by side layout. A tall tablet has the width for it but not the shape. A phone on its side has both. */
+@custom-variant wide {
+  @media ((min-width: 64rem) and (min-aspect-ratio: 1/1)) or ((min-width: 50rem) and (min-aspect-ratio: 4/3)) {
+    @slot;
+  }
+}
 
 @utility wrap {
   margin-inline: auto;
@@ -181,7 +185,7 @@ body > header::after {
   line-height: 0.88;
   letter-spacing: -0.045em;
 }
-@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+@media ((min-width: 64rem) and (min-aspect-ratio: 1/1)) or ((min-width: 50rem) and (min-aspect-ratio: 4/3)) {
   /* The unit everything here is placed in. The whole is 55 units tall and fits the width, the room right of the page's
      left margin (39rem is half of .wrap) and the height, whichever is least. The numbers keep the surname on the white of
      the shirt: below the chin, left of the tie, with the text left of the sleeve. */
@@ -226,7 +230,7 @@ body > header::after {
     width: 100%;
   }
 }
-@media (min-width: 64rem) and (min-aspect-ratio: 1/1) and (max-height: 48rem) {
+@media (((min-width: 64rem) and (min-aspect-ratio: 1/1)) or ((min-width: 50rem) and (min-aspect-ratio: 4/3))) and (max-height: 48rem) {
   .hero-stage {
     padding-bottom: 0.5rem;
   }
@@ -234,15 +238,20 @@ body > header::after {
     font-size: max(0.875rem, calc(var(--u) * 1.25));
   }
   .hero-buttons {
-    gap: 0.5rem;
     margin-top: 0.75rem;
-  }
-  .hero-buttons > * {
-    padding-inline: 1rem;
   }
   .hero-place {
     margin-top: 0.625rem;
     font-size: 0.8125rem;
+  }
+}
+/* Three buttons in one row beside the sleeve. */
+@media (((min-width: 64rem) and (min-aspect-ratio: 1/1)) or ((min-width: 50rem) and (min-aspect-ratio: 4/3))) and ((max-height: 48rem) or (max-width: 64rem)) {
+  .hero-buttons {
+    gap: 0.5rem;
+  }
+  .hero-buttons > * {
+    padding-inline: 1rem;
   }
 }
 /* Clips the rising line but leaves room for the tails of J and q. */
