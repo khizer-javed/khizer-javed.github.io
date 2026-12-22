@@ -192,6 +192,9 @@ body > header::after {
   transform: perspective(60rem) rotateX(calc(var(--my, 0) * -5deg)) rotateY(calc(var(--mx, 0) * 7deg));
   transition: transform 0.3s ease-out, --glow 0.4s, translate 0.3s, box-shadow 0.3s;
 }
+.magnet:active {
+  scale: 0.96;
+}
 .magnet {
   translate: calc(var(--mx, 0) * 0.5rem) calc(var(--my, 0) * 0.375rem);
   transition: translate 0.25s ease-out, scale 0.15s, background-color 0.15s;
@@ -923,7 +926,9 @@ body > header::after {
   .follow:hover {
     --glow: 45%;
   }
-  .tilt:active {
+  /* The link that covers a project card lies over its picture, so the press is felt on the card. */
+  .tilt:active,
+  .follow:active .tilt {
     scale: 0.98;
   }
   .hero-photo {
