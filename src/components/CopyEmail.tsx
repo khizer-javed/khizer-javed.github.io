@@ -24,7 +24,7 @@ export function CopyEmail({ email }: { email: string }) {
   };
 
   return (
-    <button type="button" onClick={copy} className="copy-email">
+    <button type="button" onClick={copy} className="copy-email magnet">
       <span ref={address} className="select-text">
         {email}
       </span>

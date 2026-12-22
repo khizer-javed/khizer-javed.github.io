@@ -58,6 +58,12 @@ To add one:
 
 `DemoFrame` adds the "made-up data" label and shows the cover picture when scripts are off, or when the demo breaks in an old browser. Use invented data only: no real names, branches or figures.
 
+## Motion
+
+Everything moves by CSS in `src/app/globals.css`. Give an element `data-enter="up"` (or `words`, `left`, `right`, `lift`, `pop`, `deal`, `sharpen`, `job`) and `Entrances.tsx` plays it once as it comes on screen. `Pointer.tsx` tells `.follow` and `.magnet` elements where the mouse is.
+
+`data-motion` on the page is `full` or `calm`. It starts as what the device asks for, and the visitor can change it at the top of the home page or in the footer. Calm keeps soft fades only. Remote desktops usually ask for calm, so if nothing moves, press "Play the animations".
+
 ## Deploy
 
 Push to `main`. The workflow in `.github/workflows/deploy.yml` tests, builds, checks and publishes. Other branches are built and checked only.

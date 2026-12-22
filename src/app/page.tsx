@@ -1,8 +1,11 @@
 import { CopyEmail } from "@/components/CopyEmail";
+import { Entrances } from "@/components/Entrances";
 import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
+import { Pointer } from "@/components/Pointer";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Skills } from "@/components/Skills";
+import { SectionTitle } from "@/components/ui";
 import { experience, moreWork, profile, skills } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { skillGroups, work } from "@/data/used";
@@ -27,17 +30,19 @@ const person = {
 };
 
 const fieldLink =
-  "inline-flex min-h-11 items-center font-medium underline decoration-on-brand/50 decoration-2 underline-offset-4 hover:decoration-on-brand focus-visible:outline-on-brand";
+  "magnet inline-flex min-h-11 items-center font-medium underline decoration-on-brand/50 decoration-2 underline-offset-4 hover:decoration-on-brand focus-visible:outline-on-brand";
 
 export default function Home() {
   return (
     <>
       <JsonLd data={person} />
       <Hero />
+      <Entrances />
+      <Pointer />
 
       <section id="projects" className="wrap pt-20 pb-24 lg:pt-28 lg:pb-36">
-        <h2 className="section-title">Selected projects</h2>
-        <p className="mt-4 max-w-[60ch] text-lg leading-relaxed">
+        <SectionTitle>Selected projects</SectionTitle>
+        <p data-enter="up" className="mt-4 max-w-[60ch] text-lg leading-relaxed">
           Four of these have a small working version on this page. Play a market back, cut a till off from the internet, write
           a post, or finish a ticket.
         </p>
@@ -50,11 +55,11 @@ export default function Home() {
 
       <section className="bg-tint py-20 lg:py-28">
         <div className="wrap">
-          <h2 className="section-title">More work</h2>
-          <ul className="mt-10 grid gap-x-12 gap-y-12 md:grid-cols-2">
+          <SectionTitle>More work</SectionTitle>
+          <ul className="mt-10 grid gap-6 md:grid-cols-2">
             {moreWork.map((w) => (
-              <li key={w.title}>
-                <h3 className="text-2xl">{w.title}</h3>
+              <li key={w.title} data-enter="deal" className="work-card follow tilt">
+                <h3 className="text-2xl text-wrap">{w.title}</h3>
                 <p className="mt-1 text-muted">{w.context}</p>
                 <p className="mt-3 max-w-[60ch] leading-relaxed">{w.text}</p>
                 {w.stack && <p className="mt-3 text-muted">{w.stack.join(", ")}</p>}
@@ -65,10 +70,10 @@ export default function Home() {
       </section>
 
       <section id="experience" className="wrap py-24 lg:py-32">
-        <h2 className="section-title">Experience</h2>
+        <SectionTitle>Experience</SectionTitle>
         <ol className="mt-12 flex flex-col gap-12">
           {experience.map((job) => (
-            <li key={job.company} className="job grid gap-x-12 gap-y-4 md:grid-cols-12">
+            <li key={job.company} data-enter="job" className="job grid gap-x-12 gap-y-4 md:grid-cols-12">
               <p className="text-muted md:col-span-3 md:pt-1">
                 {job.period}
                 {job.location && <span className="block">{job.location}</span>}
@@ -84,7 +89,7 @@ export default function Home() {
                     className="size-14 rounded-xl sm:size-16"
                   />
                 </div>
-                <div>
+                <div className="job-text">
                   <h3 className="text-2xl leading-tight">{job.role}</h3>
                   <p className="mt-1 font-medium">{job.company}</p>
                   <p className="mt-3 max-w-[62ch] leading-relaxed">{job.summary}</p>
@@ -96,20 +101,20 @@ export default function Home() {
       </section>
 
       <section id="skills" className="wrap pb-24 lg:pb-32">
-        <h2 className="section-title">Skills</h2>
+        <SectionTitle>Skills</SectionTitle>
         <Skills groups={skillGroups} work={work.map((w) => w.name)} />
       </section>
 
       <section id="about" className="wrap grid gap-x-12 gap-y-10 pb-24 lg:grid-cols-12 lg:pb-32">
         <div className="lg:col-span-7">
-          <h2 className="section-title">About</h2>
-          <div className="mt-8 flex max-w-[62ch] flex-col gap-5 text-lg leading-relaxed">
+          <SectionTitle>About</SectionTitle>
+          <div data-enter="sharpen" className="mt-8 flex max-w-[62ch] flex-col gap-5 text-lg leading-relaxed">
             {profile.about.map((t) => (
               <p key={t}>{t}</p>
             ))}
           </div>
         </div>
-        <div className="flex flex-col gap-8 lg:col-span-5 lg:pt-20">
+        <div data-enter="right" className="flex flex-col gap-8 lg:col-span-5 lg:pt-20">
           <div>
             <h3 className="text-xl">Education</h3>
             <p className="mt-2 font-medium">{profile.education.degree}</p>
@@ -123,11 +128,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="contact" className="bg-brand py-20 text-on-brand lg:py-28">
+      <section id="contact" className="contact-panel bg-brand py-20 text-on-brand lg:py-28">
         <div className="wrap">
-          <h2 className="section-title">Contact</h2>
-          <p className="mt-6 max-w-[44ch] text-2xl leading-snug sm:text-3xl">{profile.contact}</p>
-          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5 text-lg">
+          <SectionTitle>Contact</SectionTitle>
+          <p data-enter="up" className="mt-6 max-w-[44ch] text-2xl leading-snug sm:text-3xl">{profile.contact}</p>
+          <div data-enter="pop" className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5 text-lg">
             <CopyEmail email={profile.email} />
             <a href={`mailto:${profile.email}`} className={fieldLink}>
               Write an email

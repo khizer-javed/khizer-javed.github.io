@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, Geist } from "next/font/google";
 import Link from "next/link";
 import { Header } from "@/components/Header";
+import { MotionToggle } from "@/components/MotionToggle";
 import { textLink } from "@/components/ui";
 import { profile } from "@/data/profile";
 import { siteTitle } from "@/lib/seo";
@@ -15,8 +16,8 @@ export const metadata: Metadata = {
   description: profile.summary,
 };
 
-// Runs before paint: white unless the visitor chose dark here.
-const themeScript = `var t;try{t=localStorage.getItem("mode")}catch(e){}document.documentElement.dataset.theme=t||"light"`;
+// Runs before paint: white unless the visitor chose dark here, and as much motion as the device or the visitor asked for.
+const themeScript = `var t,m,d=document.documentElement.dataset;try{t=localStorage.getItem("mode");m=localStorage.getItem("motion")}catch(e){}d.theme=t||"light";d.motion=m||(matchMedia("(prefers-reduced-motion: reduce)").matches?"calm":"full")`;
 
 const footerLinks = [
   ["Email", `mailto:${profile.email}`],
@@ -54,6 +55,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </a>
               </li>
             ))}
+            <li>
+              <MotionToggle className={textLink} />
+            </li>
           </ul>
         </footer>
       </body>

@@ -1,6 +1,8 @@
+import { calm } from "@/lib/motion";
+
 /** Moves an element from where something was (`from`) to its own place. Does nothing for visitors who asked for less motion. */
 export function fly(el: Element, from: DOMRect, delay = 0) {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (calm()) return;
   const to = el.getBoundingClientRect();
   el.animate(
     [

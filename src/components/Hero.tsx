@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { profile } from "@/data/profile";
 import { asset } from "@/lib/assets";
 import { HeroDepth } from "./HeroDepth";
+import { MotionToggle } from "./MotionToggle";
 import { CvButton, heroButton, heroQuietButton } from "./ui";
 
 /** How far a layer travels with the pointer. Near layers move against far ones. */
@@ -16,6 +17,12 @@ export function Hero() {
 
   return (
     <HeroDepth className="hero on-cyan relative isolate overflow-clip bg-brand text-on-brand">
+      <div className="calm-note">
+        <p className="wrap flex flex-wrap items-center gap-x-4 py-1.5">
+          Your device asks websites to keep still.
+          <MotionToggle className="inline-flex min-h-11 items-center font-medium underline decoration-2 underline-offset-4" />
+        </p>
+      </div>
       <div className="hero-stage wrap relative flex flex-col pt-6 lg:pt-0">
         <h1 className="hero-name relative z-20">
           <span className="hero-line hero-move" style={depth(-10)}>
@@ -30,7 +37,7 @@ export function Hero() {
         </p>
         <div className="hero-text relative z-20 mt-4 sm:text-lg">
           <p className="max-w-[52ch] leading-relaxed">{profile.intro}</p>
-          <div className="mt-6 flex flex-wrap gap-3 text-base lg:mt-5 lg:gap-2.5">
+          <div className="hero-buttons mt-6 flex flex-wrap gap-3 text-base lg:mt-5 lg:gap-2.5">
             <a href="#projects" className={heroButton}>
               View projects
             </a>
@@ -44,7 +51,7 @@ export function Hero() {
           </p>
         </div>
         <div className="hero-portrait hero-move relative z-10 mx-auto mt-4 -mb-6 w-[min(100%,26rem)]" style={depth(-4)}>
-          <picture>
+          <picture className="hero-photo">
             <source
               type="image/avif"
               sizes="(min-width: 1024px) min(728px, 52vw), (min-width: 456px) 416px, 92vw"

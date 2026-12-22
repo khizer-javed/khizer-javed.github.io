@@ -11,7 +11,7 @@ export function DemoFrame({ project: p, children }: { project: Project; children
   const frame = "aspect-video w-full rounded-2xl object-cover shadow-shot";
 
   return (
-    <figure data-demo={p.slug} className="demo">
+    <figure data-demo={p.slug} className="demo follow">
       <div className="demo-live">
         <DemoGuard fallback={<Shot {...cover} className={frame} />}>
           {children}

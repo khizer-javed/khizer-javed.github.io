@@ -2,6 +2,7 @@
 
 import { useEffect, useReducer, useRef, useState, type CSSProperties } from "react";
 import { bill, COPIES, newTill, nextToSend, products, till, type Till, type TillAction } from "@/demos/till";
+import { calm } from "@/lib/motion";
 import { useFirstView } from "./useFirstView";
 
 /** A little longer than the trip animation in globals.css (650 ms), so a busy browser still shows the whole journey. */
@@ -77,7 +78,7 @@ export function TillDemo() {
   }, [s.cable]);
 
   useEffect(() => {
-    still.current = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    still.current = calm();
     const timers = trips.current;
     return () => {
       example.current.forEach(clearTimeout);

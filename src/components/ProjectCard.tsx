@@ -16,7 +16,7 @@ const sizes = "(min-width: 1248px) 662px, (min-width: 1024px) 54vw, 92vw";
 /** The whole block this sits in is one link to the case study, by the after: layer. */
 function Title({ project: p }: { project: Project }) {
   return (
-    <div>
+    <div className="card-title">
       <h3 className="text-3xl sm:text-4xl">
         <ProjectLink
           href={`/projects/${p.slug}/`}
@@ -57,17 +57,17 @@ export function ProjectCard({ project: p }: { project: Project }) {
     return (
       <article>
         <div className="group relative grid gap-x-12 gap-y-4 lg:grid-cols-12">
-          <div className="flex flex-col items-start gap-4 lg:col-span-5">
+          <div data-enter="left" className="flex flex-col items-start gap-4 lg:col-span-5">
             <Title project={p} />
             <Links project={p} />
           </div>
-          <div className="flex flex-col items-start gap-4 lg:col-span-7">
+          <div data-enter="right" className="flex flex-col items-start gap-4 lg:col-span-7">
             <p className="text-xl leading-snug">{p.pitch}</p>
             <p className="leading-relaxed">{p.proof}</p>
             <Tags items={p.stack} label={`${p.name} stack`} />
           </div>
         </div>
-        <div className="mt-8">
+        <div data-enter="lift" className="mt-8">
           <DemoFrame project={p}>
             <Demo />
           </DemoFrame>
@@ -77,15 +77,15 @@ export function ProjectCard({ project: p }: { project: Project }) {
   }
 
   return (
-    <article className="group relative grid items-center gap-x-12 gap-y-6 lg:grid-cols-12">
-      <div className="reveal lg:col-span-7">
-        <div className="relative overflow-clip rounded-2xl shadow-shot transition-[translate,box-shadow] duration-300 group-hover:-translate-y-1.5 group-hover:shadow-lift">
+    <article className="group follow relative grid items-center gap-x-12 gap-y-6 lg:grid-cols-12">
+      <div data-enter="lift" className="lg:col-span-7">
+        <div className="tilt relative overflow-clip rounded-2xl shadow-shot group-hover:-translate-y-1.5 group-hover:shadow-lift">
           <Shot image={p.cover.image} alt={p.cover.alt} sizes={sizes} className="aspect-video w-full object-cover" />
           {/* Pointing at the card wipes across to a real page of the site. */}
           <Shot image={p.gallery.at(-1)!.image} alt="" sizes={sizes} className="peek absolute inset-0 size-full object-cover object-top" />
         </div>
       </div>
-      <div className="flex flex-col items-start gap-4 lg:col-span-5">
+      <div data-enter="right" className="flex flex-col items-start gap-4 lg:col-span-5">
         <Title project={p} />
         <p className="text-xl leading-snug">{p.pitch}</p>
         <p className="leading-relaxed">{p.proof}</p>

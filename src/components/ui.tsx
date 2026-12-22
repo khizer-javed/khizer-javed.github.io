@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { Fragment } from "react";
 import { profile } from "@/data/profile";
 import { asset, hasCv } from "@/lib/assets";
 
 const button =
-  "inline-flex min-h-12 items-center justify-center rounded-full px-4 min-[23rem]:px-6 font-medium transition-[background-color,scale] active:scale-[0.98]";
+  "magnet inline-flex min-h-12 items-center justify-center rounded-full px-4 min-[23rem]:px-6 font-medium active:scale-[0.96]";
 export const primaryButton = `${button} bg-brand text-on-brand hover:bg-brand/80`;
 export const quietButton = `${button} bg-tint hover:bg-ink/15`;
 /** On the cyan field, where the usual buttons would disappear. */
@@ -21,6 +22,19 @@ export function Tags({ items, label }: { items: string[]; label: string }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** The words rise one after another as the title comes on screen. */
+export function SectionTitle({ children }: { children: string }) {
+  return (
+    <h2 className="section-title" data-enter="words">
+      {children.split(" ").map((word) => (
+        <Fragment key={word}>
+          <span>{word}</span>{" "}
+        </Fragment>
+      ))}
+    </h2>
   );
 }
 

@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { calm } from "@/lib/motion";
 
 /** Calls `start` once, when most of the element is first on screen. Not at all for visitors who asked for less motion. */
 export function useFirstView<T extends Element>(start: () => void) {
@@ -7,8 +8,10 @@ export function useFirstView<T extends Element>(start: () => void) {
   useEffect(() => {
     latest.current = start;
   });
-  useEffect(() => {
-    if (!ref.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // Layout effects here and below stop in the same moment the page is left. Plain ones stop a little later, and a step
+  // of the example could still run on a demo that is gone.
+  useLayoutEffect(() => {
+    if (!ref.current || calm()) return;
     const watch = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
@@ -31,7 +34,7 @@ export function useExample<T extends Element>(steps: [ms: number, run: () => voi
   const view = useFirstView<T>(() => {
     if (!touched) timers.current = steps.map(([ms, run]) => setTimeout(run, ms));
   });
-  useEffect(() => stop, []);
+  useLayoutEffect(() => stop, []);
   const act = (run?: () => void) => {
     stop();
     setTouched(true);

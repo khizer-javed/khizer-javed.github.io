@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { calm } from "@/lib/motion";
 
 /** Lets the hero follow the pointer. Sets two CSS variables and never re-renders. */
 export function HeroDepth({ className, children }: { className: string; children: ReactNode }) {
@@ -8,7 +9,7 @@ export function HeroDepth({ className, children }: { className: string; children
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || !matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
+    if (!el || calm() || !matchMedia("(hover: hover)").matches) return;
     const to = { x: 0, y: 0 };
     const at = { x: 0, y: 0 };
     let frame = 0;

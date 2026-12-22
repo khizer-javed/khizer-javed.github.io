@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { calm } from "@/lib/motion";
 
 /** Counts the number inside a text up from zero, once, as it comes on screen. The real value is in the page from the start. */
 export function CountUp({ value }: { value: string }) {
@@ -10,7 +11,7 @@ export function CountUp({ value }: { value: string }) {
     const el = ref.current!;
     const digits = value.match(/\d[\d,]*/)?.[0] ?? "0";
     const end = Number(digits.replaceAll(",", ""));
-    if (end < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (end < 2 || calm()) return;
     let frame = 0;
     const watch = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
